@@ -120,6 +120,9 @@
       <image:loc>https://www.sedmccraystudio.com/assets/11.jpg</image:loc>
     </image:image>
     <image:image>
+      <image:loc>https://www.sedmccraystudio.com/assets/studio-16.jpg</image:loc>
+    </image:image>
+    <image:image>
       <image:loc>https://www.sedmccraystudio.com/assets/w98.jpg</image:loc>
     </image:image>
     <image:image>
@@ -199,9 +202,6 @@
     </image:image>
     <image:image>
       <image:loc>https://www.sedmccraystudio.com/assets/42.jpg</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://www.sedmccraystudio.com/assets/studio-16.jpg</image:loc>
     </image:image>
   </url>
   <url>
