@@ -138,7 +138,9 @@ dialog output{pointer-events:none}
   .clients img{height:52px}
   #contact p{padding-inline:3vw}
 }
-#investment.starting-price{display:block;text-align:center;padding-bottom:0}
+#investment.quote-heading{display:block;padding:0;margin-bottom:18px}
+#contact .quote-heading h2{margin-bottom:8px}
+#contact .quote-heading p{font:400 clamp(20px,1.65vw,28px)/1.35 "Playfair Display",Georgia,serif;color:inherit}
 
 /* Equal-height rows follow the natural proportions of each corporate photo. */
 .pictures.corporate-grid{--gap:clamp(6px,.75vw,14px);display:grid;grid-template-columns:1fr;gap:var(--gap);margin:3vw 4vw 6vw}
