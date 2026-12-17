@@ -67,42 +67,6 @@ document.addEventListener('click',e=>{if(!e.target.closest('#menu')) menu(false)
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape' && $('header').classList.contains('expanded')){menu(false);$('#menu').focus()}
 });
-// Keep the official HoneyBook placement alive when visitors leave and return.
-const form = $('#form');
-function loadContactForm() {
-  if (form.dataset.requested) return;
-  form.dataset.requested = 'true';
-  window._HB_ = window._HB_ || {};
-  window._HB_.pid = '686e37f75d19e700070d1246';
-  const observer = new MutationObserver(() => {
-    const frame = form.querySelector('iframe');
-    if (!frame) return;
-    frame.title = 'Sed McCray Studio photography inquiry';
-    observer.disconnect();
-  });
-  observer.observe(form,{childList:true,subtree:true});
-  const loader = document.createElement('script');
-  loader.async = true;
-  loader.src = 'https://widget.honeybook.com/assets_users_production/websiteplacements/placement-controller.min.js';
-  loader.onerror = () => {
-    observer.disconnect();
-    form.hidden = true;
-  };
-  document.head.append(loader);
-}
-const nearby = new IntersectionObserver(entries => {
-  if(entries.some(entry => entry.isIntersecting)){
-    nearby.disconnect();
-    loadContactForm();
-  }
-},{rootMargin:'900px 0px'});
-nearby.observe(form);
-document.querySelectorAll('a[href="#contact"]').forEach(link=>{
-  link.addEventListener('click',loadContactForm);
-});
-
-if(location.hash === '#contact') loadContactForm();
-
 // Decorative film stays silent and pauses off screen.
 const film = $('#studio-film');
 const toggleFilm = $('#film-toggle');

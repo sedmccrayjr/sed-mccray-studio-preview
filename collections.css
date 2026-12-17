@@ -35,7 +35,6 @@ header{font-size:14px;gap:14px}
 .pictures a:has(span){margin-bottom:24px}
 .pictures span{margin-top:7px;font-size:14px}
 nav{grid-template-columns:1fr 1fr;font-size:14px}
-#contact a{display:block;width:fit-content;margin-top:18px}
 }
 body,header{background:#0c0c0c;color:#f4f4f4}
 h1,h2{font-family:"Times New Roman",serif}
@@ -114,4 +113,28 @@ dialog output{pointer-events:none}
 }
 @media(min-width:1700px) {
   .pictures.wedding-grid {--tracks:4}
+}
+
+/* Category inquiries */
+#contact{scroll-margin-top:84px;text-align:center;padding:clamp(32px,4vw,68px) 4vw}
+#contact h2{margin:0 auto 16px}
+#contact p{max-width:58ch;margin:auto;text-wrap:balance;color:#ddd}
+#contact a{display:inline-block;margin:0 auto;font-size:14px}
+#contact .contact-links{margin:22px auto 16px}
+#contact #contactii{scroll-margin-top:100px}
+
+/* Corporate client marks */
+.clients{margin:0 7vw;padding:clamp(32px,4vw,70px) 0;border-block:1px solid #ffffff32}
+.clients h2{text-align:center;margin:0 0 36px;font-size:clamp(32px,3.6vw,68px)}
+.clients div{display:grid;grid-template-columns:repeat(6,1fr);gap:36px 3vw;align-items:center}
+.clients img{display:block;width:100%;height:clamp(64px,6vw,100px);object-fit:contain}
+.clients img[alt="Celine"]{mix-blend-mode:screen}
+.clients img[alt="Bonfire Ventures"]{transform:scale(1.4)}
+@media(max-width:900px){
+  .clients div{grid-template-columns:repeat(4,1fr);gap:26px 5vw}
+}
+@media(max-width:600px){
+  .clients div{grid-template-columns:repeat(3,1fr);gap:20px 6vw}
+  .clients img{height:52px}
+  #contact p{padding-inline:3vw}
 }

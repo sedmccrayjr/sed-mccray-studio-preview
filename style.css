@@ -64,11 +64,6 @@ p{font-size:clamp(16px,1.3vw,21px);max-width:58ch;line-height:1.65}
 footer{background:var(--stone);text-align:center;isolation:isolate}
 footer p{margin:auto}
 .contact-links{justify-content:center;margin:16px 0 24px;column-gap:24px}
-#form{max-width:880px;min-height:200px;margin:auto;background:transparent;text-align:left;mix-blend-mode:screen}
-#contact #form{margin-top:24px}
-#form>div,#form iframe{background:transparent!important}
-@media(forced-colors:active){#form{mix-blend-mode:normal}}
-#form iframe{display:block;border:0;margin:0!important;width:100%!important;max-width:100%}
 .end{justify-content:space-between;font-size:14px;margin-top:64px}
 @media(max-width:760px){
 :root{--pad:6vw}
@@ -297,12 +292,10 @@ main>section#reviews{
 #reviews .es-carousel-arrow-control:hover{background:#ffffff1c!important}
 #reviews .es-review-author-avatar{filter:grayscale(1)}
 #reviews .es-source-image,#reviews .es-verified-badge{filter:grayscale(1)}
-#form iframe{filter:grayscale(1) invert(1) brightness(1.35)}
 #reviews .es-review-content-rating{filter:grayscale(1) brightness(1.4)!important}
 #reviews :is(.es-review-source-review-info,.es-review-source-container,.es-review-source-source-name){color:#ccc!important}
 #reviews .es-bullets-control-item{background:#ddd!important}
 #reviews .es-source-image{filter:grayscale(1) brightness(1.7)}
-@media(forced-colors:active){#form iframe{filter:none}}
 @media(max-width:600px){#reviews .es-review-content-container{max-width:calc(100vw - 104px)!important}}
 
 /* Wedding feature */
