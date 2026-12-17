@@ -63,3 +63,20 @@ header nav a,.title p{letter-spacing:.23em}
   .categories a{font-size:clamp(15px,4.4vw,22px)}
   .inquiry{font-size:14px}
 }
+
+/* Keep the cue visible on touch screens and across wrapped lines. */
+body a[data-link][href] {
+  border-bottom: 0;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 60%, transparent);
+  text-underline-offset: .36em;
+  transition: text-decoration-color .28s ease, text-underline-offset .28s ease;
+}
+body a[data-link][href]:is(:hover, :focus-visible) {
+  text-decoration-color: currentColor;
+  text-underline-offset: .22em;
+}
+@media (prefers-reduced-motion: reduce) {
+  body a[data-link][href] { transition: none }
+}

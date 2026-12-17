@@ -14,7 +14,6 @@ nav{gap:3vw}
 nav a,.inquire,#menu,small,.title p{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
 nav a:hover,.end a:hover,.actions a:hover,.textlink:hover{text-decoration:underline;text-underline-offset:6px}
 .inquire{gap:14px;border-bottom:1px solid;padding:6px 0}
-.inquire span{font-size:18px;line-height:1}
 #menu{display:none}
 .title{position:absolute;top:51%;transform:translateY(-50%);left:7vw}
 h1,h2{font:400 8vw/.92 "Times New Roman",Times,serif;letter-spacing:-.055em;margin:0}
@@ -113,7 +112,7 @@ h1{font-size:min(8.1vw,16svh)}
   }
   #film-toggle{bottom:14px;right:14px}
 }
-#home .inquire,.actions .cta{display:inline-block;font:500 12px/1.5 "Helvetica Neue",Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid;padding:6px 0}
+#home .inquire,.actions .cta{display:inline-block;font:500 12px/1.5 "Helvetica Neue",Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:6px 0}
 @media(max-width:760px){#home .inquire{font-size:10px;letter-spacing:.08em}}
 .scene,.scene:after{position:absolute;inset:0}
 .scene{z-index:-1;overflow:hidden}
@@ -224,7 +223,6 @@ h1{font-size:min(7.6vw,16svh)}
 .title,.controls{opacity:var(--intro);translate:0 calc(-4svh*var(--open))}
 .title{pointer-events:none}
 .reveal{font:500 11px Arial;letter-spacing:.14em;text-transform:uppercase;padding:10px 0}
-.reveal span{font-size:20px;margin-left:8px}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
   .slide img{transition:transform .8s ease}
   .slide:hover img{transform:scale(1.045)}
