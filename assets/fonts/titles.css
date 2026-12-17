@@ -1,0 +1,65 @@
+@font-face{
+  font-family:"Cormorant Garamond";
+  src:url("cormorant-garamond-latin-500-normal.woff2") format("woff2");
+  font-weight:500;font-style:normal;font-display:swap;
+}
+@font-face{
+  font-family:"Freight Big Pro";
+  src:local("Freight Big Pro Light"),local("FreightBigProLight-Regular"),local("FreightBigPro-Light");
+  font-weight:300;font-display:swap;
+}
+@font-face{
+  font-family:"Cormorant Garamond";
+  src:url("cormorant-garamond-latin-300-normal.woff2") format("woff2");
+  font-weight:300;font-display:swap;
+}
+h1,h2,h3,h4,h5,h6,h1 i,h2 i,#about h2 i,.categories a,.slide span{
+  font-family:freight-big-pro,"Freight Big Pro","Cormorant Garamond",serif;
+  font-weight:300;font-style:normal;letter-spacing:-.025em;
+}
+h1,h2,h3,h4,h5,h6{
+  line-height:1.02;text-transform:uppercase;text-wrap:balance;
+}
+.categories a,.slide span{letter-spacing:0}
+.portfolio-heading{font-size:calc(var(--heading-size) * .9)}
+.pictures h2{font-size:clamp(29px,3.6vw,63px)}
+.title h1{font-size:min(7.2vw,13.5svh);line-height:.98}
+.title h1 br{display:none}
+.copy h1{font-size:4.05vw}
+#investment h2{font-size:3.24vw}
+#about h2{font-size:5.04vw}
+.story-copy h2{font-size:4.905vw}
+#reviews-title{font-size:4.5vw}
+#contact h2{font-size:4.5vw}
+@media(max-width:760px){
+  .title h1{font-size:min(11.7vw,9.9svh)}
+  .title h1 br{display:initial}
+  .copy h1{font-size:min(8.46vw,54px)}
+  #about h2,.story-copy h2,#reviews-title{font-size:9.45vw}
+  #investment h2,#contact h2,.pictures h2{font-size:7.74vw}
+  .slide:not(:first-child) span{font-size:clamp(14px,4.15vw,24px)}
+}
+@font-face{
+  font-family:"Playfair Display";
+  src:url("playfair-display.woff2") format("woff2");
+  font-weight:400;font-display:swap;
+}
+@font-face{
+  font-family:"Libre Caslon Text";
+  src:url("libre-caslon-text.woff2") format("woff2");
+  font-weight:400;font-display:swap;
+}
+body p{font-family:"Libre Caslon Text",Georgia,serif;line-height:1.72;font-size:clamp(16px,1.16vw,20px)}
+header a,header a:last-child,#home .inquire,#menu,small,.title p,.reveal,
+.story-copy a,.copy .pricing-link,.cta,#about a,.inquiry,.end,footer nav{
+  font-family:"Playfair Display",Georgia,serif;
+  font-weight:400;
+}
+header nav a,.title p{letter-spacing:.23em}
+#about a,.inquiry{letter-spacing:.025em}
+@media(max-width:760px){
+  .title p{letter-spacing:.15em}
+  header nav a{letter-spacing:.14em}
+  .categories a{font-size:clamp(15px,4.4vw,22px)}
+  .inquiry{font-size:14px}
+}
