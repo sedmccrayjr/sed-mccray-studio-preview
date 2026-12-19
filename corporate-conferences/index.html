@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=green1"><link rel="preconnect" href="https://use.typekit.net" crossorigin>
 <script defer src="../inquiries.js"></script>
 <link rel="stylesheet" href="https://use.typekit.net/iew2utc.css">
-<link rel="stylesheet" href="../collections.css?v=80">
+<link rel="stylesheet" href="../collections.css?v=81">
 <link rel="stylesheet" href="../assets/fonts/titles.css?v=70"><link rel="stylesheet" href="../contact.css">
 <script defer src="../contact.js"></script></head>
 <body><header><a href="../index.html"><img src="../assets/logo.svg" alt="Sed McCray Studio home"></a>
@@ -23,20 +23,37 @@
 <a class="cta" href="#contact" data-link>Corporate quote</a> <a class="pricing-link" href="#investment" data-link>Pricing</a></div><div class="feature"><a href="../assets/w380.jpg"><img src="../assets/small/w380.jpg" srcset="../assets/small/w380.jpg 640w, ../assets/w380.jpg 1500w" sizes="(max-width:760px) 94vw, 48vw" alt="Presenter speaking against a colorful backdrop" width="640" height="426"></a></div></section>
 <section class="clients" aria-labelledby="clients-title">
 <h2 id="clients-title">Our clients</h2>
-<div>
-<img src="../assets/clients/celine.webp" alt="Celine" loading="lazy" decoding="async">
-<img src="../assets/clients/bonfire-ventures.png" alt="Bonfire Ventures" loading="lazy" decoding="async">
-<img src="../assets/clients/ucla.png" alt="UCLA" loading="lazy" decoding="async">
-<img src="../assets/clients/truamerica-multifamily.png" alt="TruAmerica Multifamily" loading="lazy" decoding="async">
-<img src="../assets/clients/include-ventures.webp" alt="Include Ventures" loading="lazy" decoding="async">
-<img src="../assets/clients/guardian-tax.png" alt="Guardian Tax" loading="lazy" decoding="async">
-<img src="../assets/clients/fisher-phillips.webp" alt="Fisher Phillips" loading="lazy" decoding="async">
-<img src="../assets/clients/church-of-god-in-christ.png" alt="Church of God in Christ" loading="lazy" decoding="async">
-<img src="../assets/clients/uc-irvine-anteaters.png" alt="UC Irvine Anteaters" loading="lazy" decoding="async">
-<img src="../assets/clients/csudh.png" alt="CSUDH" loading="lazy" decoding="async">
-<img src="../assets/clients/city-of-hope.webp" alt="City of Hope" loading="lazy" decoding="async">
-<img src="../assets/clients/pear.png" alt="Pear" loading="lazy" decoding="async">
-</div>
+<button class="client-toggle" type="button" aria-label="Pause client logos" hidden></button>
+<div class="client-window"><div class="client-track"><div class="client-set">
+<img src="../assets/clients/celine.webp" alt="Celine" decoding="async">
+<img src="../assets/clients/bonfire-ventures.png" alt="Bonfire Ventures" decoding="async">
+<img src="../assets/clients/ucla.png" alt="UCLA" decoding="async">
+<img src="../assets/clients/truamerica-multifamily.png" alt="TruAmerica Multifamily" decoding="async">
+<img src="../assets/clients/include-ventures.webp" alt="Include Ventures" decoding="async">
+<img src="../assets/clients/guardian-tax.png" alt="Guardian Tax" decoding="async">
+<img src="../assets/clients/fisher-phillips.webp" alt="Fisher Phillips" decoding="async">
+<img src="../assets/clients/church-of-god-in-christ.png" alt="Church of God in Christ" decoding="async">
+<img src="../assets/clients/uc-irvine-anteaters.png" alt="UC Irvine Anteaters" decoding="async">
+<img src="../assets/clients/csudh.png" alt="CSUDH" decoding="async">
+<img src="../assets/clients/city-of-hope.webp" alt="City of Hope" decoding="async">
+<img src="../assets/clients/pear.png" alt="Pear" decoding="async">
+</div></div></div>
+<script>
+{
+  const section = document.currentScript.closest('.clients');
+  const track = section.querySelector('.client-track');
+  const toggle = section.querySelector('.client-toggle');
+  const copy = track.firstElementChild.cloneNode(true);
+  copy.setAttribute('aria-hidden', 'true');
+  track.append(copy);
+  section.classList.add('scrolling');
+  toggle.hidden = false;
+  toggle.addEventListener('click', () => {
+    const paused = section.classList.toggle('paused');
+    toggle.setAttribute('aria-label', paused ? 'Play client logos' : 'Pause client logos');
+  });
+}
+</script>
 </section>
 <div class="pictures corporate-grid">
 <div class="photo-row">

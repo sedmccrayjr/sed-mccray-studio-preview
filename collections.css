@@ -126,16 +126,26 @@ dialog output{pointer-events:none}
 /* Corporate client marks */
 .clients{margin:0 7vw;padding:clamp(32px,4vw,70px) 0;border-block:1px solid #ffffff32}
 .clients h2{text-align:center;margin:0 0 36px;font-size:clamp(32px,3.6vw,68px)}
-.clients div{display:grid;grid-template-columns:repeat(6,1fr);gap:36px 3vw;align-items:center}
-.clients img{display:block;width:100%;height:clamp(64px,6vw,100px);object-fit:contain}
+.clients{position:relative}
+.client-window{overflow-x:auto;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.client-track{background:#0c0c0c}
+.client-track,.client-set{display:flex;width:max-content;align-items:center}
+.client-set{gap:max(42px,4vw);padding-inline:max(21px,2vw)}
+.clients img{display:block;width:max(116px,11vw);height:clamp(56px,6vw,100px);object-fit:contain}
 .clients img[alt="Celine"]{mix-blend-mode:screen}
 .clients img[alt="Bonfire Ventures"]{transform:scale(1.4)}
-@media(max-width:900px){
-  .clients div{grid-template-columns:repeat(4,1fr);gap:26px 5vw}
+.client-toggle,.client-set[aria-hidden]{display:none}
+@media(prefers-reduced-motion:no-preference){
+  .scrolling .client-window{overflow:clip}
+  .scrolling .client-set[aria-hidden]{display:flex}
+  .scrolling .client-track{animation:client-scroll 100s linear infinite}
+  .paused .client-track{animation-play-state:paused}
+  .client-toggle:not([hidden]){display:grid;place-items:center;position:absolute;right:0;top:clamp(32px,4vw,70px);width:40px;height:40px;border:1px solid #ffffff45;border-radius:50%;color:inherit;background:transparent;cursor:pointer}
+  .client-toggle::before{content:"";width:5px;height:12px;border-inline:2px solid}
+  .paused .client-toggle::before{width:0;height:0;border:6px solid transparent;border-left:10px solid currentColor;border-right:0;margin-left:3px}
 }
+@keyframes client-scroll{to{transform:translateX(-50%)}}
 @media(max-width:600px){
-  .clients div{grid-template-columns:repeat(3,1fr);gap:20px 6vw}
-  .clients img{height:52px}
   #contact p{padding-inline:3vw}
 }
 #investment.quote-heading{display:block;padding:0;margin-bottom:18px}
