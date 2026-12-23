@@ -16,7 +16,19 @@
 <link rel="stylesheet" href="https://use.typekit.net/iew2utc.css">
 <link rel="stylesheet" href="../collections.css?v=81">
 <link rel="stylesheet" href="../assets/fonts/titles.css?v=70"><link rel="stylesheet" href="../contact.css">
-<script defer src="../contact.js"></script></head>
+<script defer src="../contact.js"></script><style>
+.pictures.corporate-grid:has(+ .headshots-banner){margin-bottom:clamp(24px,3vw,48px)}
+.headshots-banner{position:relative;isolation:isolate;overflow:hidden;margin:0 4vw clamp(28px,3vw,48px);background:#0e0e0e;min-height:clamp(360px,33vw,560px);display:flex;align-items:center;padding:clamp(32px,4vw,64px) 3vw}
+.headshots-background,.headshots-shade{position:absolute;inset:0;pointer-events:none}
+.headshots-background{left:26%;overflow:hidden;z-index:-2}
+.headshots-background img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center 58%;display:block;filter:grayscale(100%)}
+.headshots-shade{z-index:-1;background:linear-gradient(90deg,#0e0e0e 0%,rgba(14,14,14,.98) 26%,rgba(14,14,14,.9) 45%,rgba(14,14,14,.4) 68%,rgba(14,14,14,.15) 100%),linear-gradient(0deg,rgba(14,14,14,.35),transparent 24%)}
+.headshots-banner-copy{max-width:min(590px,52%);position:relative}
+.headshots-banner-copy h2{margin:0 0 18px;color:#fff;font-size:clamp(30px,3.25vw,58px);line-height:1.06}
+.headshots-banner-copy p{margin:0 0 20px;color:#eee;max-width:60ch}
+.headshots-banner-copy a{border-bottom:1px solid currentColor;padding-bottom:3px;display:inline-block;color:#fff}
+@media(max-width:760px){.headshots-banner{margin:0 4vw 28px;min-height:0;padding:clamp(120px,42vw,200px) 3vw 30px;align-items:flex-end}.headshots-background{left:0;bottom:auto;height:clamp(240px,78vw,380px)}.headshots-background img{object-position:48% center}.headshots-shade{background:linear-gradient(180deg,rgba(14,14,14,.13) 0%,rgba(14,14,14,.58) 26%,#0e0e0e 58%)}.headshots-banner-copy{max-width:100%}.headshots-banner-copy h2{font-size:clamp(26px,7.3vw,38px)}}
+</style></head>
 <body><header><a href="../index.html"><img src="../assets/logo.svg" alt="Sed McCray Studio home"></a>
 <a href="../portfolio/">Portfolio</a><a href="#contact" data-link>Corporate quote</a></header>
 <main><section class="lead"><div class="copy"><small>Los Angeles · Orange County · Ventura County</small><h1>Corporate events &amp; conferences</h1><p>I photograph corporate events, conferences and team gatherings in Los Angeles, Orange County and Ventura County. Share your agenda and sponsor commitments so I can plan coverage of keynotes, panel discussions, networking and team portraits.</p>
@@ -72,7 +84,7 @@
 <a style="--ratio:1.77725" href="../assets/w375.jpg"><img src="../assets/small/w375.jpg" srcset="../assets/small/w375.jpg 640w, ../assets/w375.jpg 1500w" sizes="(max-width:760px) 98vw, 43vw" width="1500" height="844" alt="Group portrait at a West Coast leadership conference" loading="lazy" decoding="async"></a>
 </div>
 </div>
-<section class="info" aria-labelledby="team-headshots-title"><h2 id="team-headshots-title">Team headshots and conference portrait stations</h2><p>Updating a company directory or planning an event with a portrait station? Share your location, headcount and how you’ll use the photos. If you already have a look to match, send an example. Team and event headshots are quoted separately.</p><a href="../portfolio/headshots-portraits/#investment" data-link>Explore headshot options.</a></section>
+<section class="headshots-banner" aria-labelledby="team-headshots-title"><div class="headshots-background" aria-hidden="true"><img src="../assets/headshot-station-background.jpg" alt="" width="2000" height="1091" loading="lazy" decoding="async"></div><div class="headshots-shade" aria-hidden="true"></div><div class="headshots-banner-copy"><h2 id="team-headshots-title">Team headshots and conference portrait stations</h2><p>Updating a company directory or planning an event with a portrait station? Share your location, headcount and how you’ll use the photos. If you already have a look to match, send an example. Team and event headshots are quoted separately.</p><a href="../portfolio/headshots-portraits/#investment" data-link>Explore headshot options.</a></div></section>
 <section class="faq" aria-labelledby="faq-title"><h2 id="faq-title">Common questions</h2><div>
 <details><summary>How much is full-day coverage?</summary><p>A full day costs $2,400 for up to ten hours. For a multi-day conference, send the agenda for each day so I can put together one quote.</p></details>
 <details><summary>What’s included in the price?</summary><p>Editing, usage rights and travel within Los Angeles and Ventura counties are included. Please send the venue address and any access instructions with your inquiry.</p></details>
