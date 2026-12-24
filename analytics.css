@@ -1,0 +1,18 @@
+.sms-analytics-panel {
+  position:fixed; bottom:clamp(10px,2vw,24px); left:clamp(10px,2vw,24px);
+  z-index:50; max-width:min(420px,calc(100vw - 20px)); max-height:calc(100dvh - 20px);
+  overflow:auto; padding:20px; border:1px solid #777; background:#161616; color:#f8f8f7;
+  box-shadow:0 8px 24px #0005; font:14px/1.5 "Helvetica Neue",Arial,sans-serif;
+}
+.sms-analytics-panel[hidden]{display:none!important}
+.sms-analytics-panel h2{font:400 24px/1.2 "Times New Roman",serif;letter-spacing:normal;margin:0 0 10px;text-wrap:initial}
+.sms-analytics-panel p{font:14px/1.5 "Helvetica Neue",Arial,sans-serif;margin:0 0 16px;color:#e6e6e6}
+.sms-analytics-panel a,.sms-analytics-settings{text-decoration:underline;text-underline-offset:3px}
+.sms-analytics-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sms-analytics-actions button{min-height:44px;border:1px solid #aaa;padding:10px;background:#252525;color:#fff;font:600 13px/1.3 "Helvetica Neue",Arial,sans-serif;cursor:pointer}
+.sms-analytics-actions button:hover,.sms-analytics-actions button:focus-visible{background:#414141}
+.sms-analytics-settings{border:0;padding:6px 0;background:transparent;color:inherit;font:inherit;cursor:pointer;margin-inline-start:1rem}
+.sms-analytics-settings:focus-visible,.sms-analytics-panel button:focus-visible,.sms-analytics-panel a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.sms-analytics-footer{padding:18px 7vw 32px;font-size:14px}
+.sms-analytics-footer .sms-analytics-settings{margin-inline-start:0}
+@media(max-width:360px){.sms-analytics-actions{grid-template-columns:1fr}}
