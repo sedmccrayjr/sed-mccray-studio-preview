@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Projects · Sed McCray Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f7f2;color:#233e34;font:14px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif}header,section,.row,nav,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{background:#17392f;color:white;padding:20px 5%;justify-content:space-between}strong,h1,h2{font:normal 26px Georgia;letter-spacing:-.04em;margin:0}small,.label{font:600 10px/1.5 Arial;letter-spacing:.16em;text-transform:uppercase}header small{color:#e2d8b9}main{width:min(90%,1260px);margin:42px auto}h1{font-size:clamp(40px,5vw,64px)}section,footer{justify-content:space-between}button,input,select,textarea{font:inherit;border:1px solid #d6dbd2;border-radius:7px;background:#fffefa;color:inherit;padding:11px 14px;min-width:0}button,select{cursor:pointer}button:hover,button:focus-visible{border-color:#547461;background:#ebeee6}.primary,.on,.primary:hover{background:#204a3e;color:white}.primary:hover{background:#32614f}.primary{padding:14px 22px}nav{margin:24px 0;gap:6px}nav button{flex:auto;padding:12px 9px;font-size:13px}nav b{margin-left:6px;opacity:.72}#search{width:min(100%,300px)}#list{background:white;border:1px solid #e3e4db;border-radius:12px;overflow:hidden;margin:16px 0}.line{display:grid;grid-template-columns:2.2fr 1.25fr 1.35fr 1.25fr 1fr 15px;gap:12px;align-items:center;text-align:left;width:100%;padding:18px 22px;border:0;border-bottom:1px solid #ebede6;border-radius:0;overflow-wrap:anywhere}.line:last-child{border:0}.line.label{background:#efefe8;color:#627064;padding-block:13px}.line em{font:19px Georgia}.line i{font-style:normal;background:#e3efe5;color:#28583c;border-radius:20px;padding:5px 11px;font-size:12px;justify-self:start}.line i.lead{background:#f7eddc;color:#825825}p,footer,span.sub{color:#68746b;font-size:13px}span.sub{display:block;margin-top:4px}dialog{padding:25px;border:none;border-radius:16px;background:#f8f7f2;color:inherit;width:min(94%,585px)}dialog::backdrop{background:#0d211cc2}form{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{display:grid;gap:5px;font-size:13px;min-width:0}form section,form footer,.wide{grid-column:1/-1}textarea{resize:vertical}.quiet{background:none;border-color:transparent;text-decoration:underline}output{padding:12px;background:#e6ece2;border-radius:8px}#empty{padding:30px;text-align:center}
+@media(max-width:780px){main{margin:24px auto}.line{grid-template-columns:1fr 1fr;padding:15px;gap:8px}.line .name{grid-column:1/-1}.line.label,.arrow{display:none}.line i{grid-column:2;grid-row:2}.line .date{grid-row:3}.line .amount{text-align:right}nav{flex-wrap:nowrap;overflow:auto}nav button{white-space:nowrap}#search{flex:1;width:120px}header strong{font-size:22px}form{gap:10px}dialog{padding:16px}input,select,textarea{font-size:16px;padding:9px}form select{width:100%}}
+</style>
+<header><strong>Sed McCray Studio</strong><small>Workspace &nbsp; / &nbsp; Preview</small></header>
+<main><section><div><small>Studio management</small><h1>Projects</h1></div><button id="add" class="primary">＋ New inquiry</button></section>
+<p id="notice">Sample data only. Changes stay in this browser. No emails or payments are sent.</p>
+<nav aria-label="Project stages"></nav>
+<section><div class="row"><input id="search" type="search" placeholder="Find a client or project" aria-label="Find a client or project"><select id="filter" aria-label="Booking status"><option value="">All statuses</option><option>Lead</option><option>Booked</option></select></div><div id="summary" aria-live="polite"></div></section>
+<div id="list"></div><footer>Open a project to edit its stage, notes or payment plan.<button class="quiet" id="reset">Reset demo</button></footer></main>
+<dialog><form id="editor"><section><h2>New inquiry</h2><button type="button" id="close" aria-label="Close">✕</button></section>
+<label class="wide">Client name<input name="client" required maxlength="90" pattern=".*\S.*" autocomplete="off"></label>
+<label>Project type<select name="kind"></select></label><label>Session date<input type="date" name="day"></label>
+<label class="wide">Location<input name="location" maxlength="130"></label>
+<label>Pipeline stage<select name="stage"></select></label><label>Booking status<select name="state"><option>Lead</option><option>Booked</option></select></label>
+<label>Package price ($)<input name="price" type="number" min="0" step=".01" max="9999999" required></label><label>Retainer ($)<input name="deposit" type="number" min="0" step=".01" required></label>
+<output class="wide"></output><label class="wide">Notes and next steps<textarea name="notes" rows="3" maxlength="2000"></textarea></label>
+<footer><button type="button" class="quiet" id="remove">Delete sample</button><button class="primary">Save project</button></footer>
+</form></dialog>
+<script>
+const $=s=>document.querySelector(s), form=$('form'), fields=form.elements, modal=$('dialog');
+const stages=['New','Proposal','Con + Ret Done','Planning','Delivery','Completed','Ongoing'];
+const types=['Branding','Corporate','Elopement','Engagement','Event','Family','Maternity','Portrait | Headshots','Real Estate','Wedding','Other'];
+const samples=[
+['Avery & Quinn','Wedding','Pasadena',0,0,0,'Arrange a 30-minute wedding consultation.'],
+['Morgan Bell','Portrait | Headshots','Long Beach',0,450,150,'Confirm studio availability.'],
+['Linden House','Corporate','Los Angeles',1,2200,550,'Follow up on coverage options.'],
+['Cameron & Jules','Engagement','Malibu',2,900,300,'Send planning questions.'],
+['Rowan & Kit','Wedding','Ojai',3,5200,1300,'Schedule the month-out call.'],
+['The Perry Family','Family','Irvine',4,650,200,'Review final gallery.'],
+['Ellis Lane','Maternity','Burbank',5,750,250,'Gallery delivered.'],
+['Cedar Collective','Event','Anaheim',6,1800,600,'Confirm next event date.']
+].map(([client,kind,location,i,price,deposit,notes],j)=>({client,kind,location,stage:stages[i],state:i<2?'Lead':'Booked',price,deposit,notes,day:j?'2027-0'+j+'-12':''}));
+const key='sed.studio.preview.v1',money=n=>Number(n).toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:0,maximumFractionDigits:2});
+let data=structuredClone(samples),stage='All',editing=-1;
+try{data=JSON.parse(localStorage.getItem(key))||data}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(data))}catch{$('#notice').textContent='Storage unavailable. Sample edits last until refresh only.'}render()}
+function node(tag,value,cls=''){const el=document.createElement(tag);el.textContent=value;el.className=cls;return el}
+function render(){
+ const nav=$('nav'),list=$('#list');nav.replaceChildren();list.replaceChildren();
+ const term=$('#search').value.toLowerCase().trim(),status=$('#filter').value;
+ const matches=data.filter(x=>(!status||x.state===status)&&[x.client,x.location,x.kind].join(' ').toLowerCase().includes(term));
+ for(const s of ['All',...stages]){
+ const b=node('button',s,s===stage?'on':'');b.setAttribute('aria-pressed',s===stage);b.append(node('b',matches.filter(x=>s==='All'||s===x.stage).length));b.onclick=()=>{stage=s;render()};nav.append(b)}
+ const rows=matches.filter(x=>stage==='All'||x.stage===stage);
+ $('#summary').textContent=rows.length+' shown  ·  '+rows.filter(x=>x.state==='Booked').length+' booked';
+ const head=node('div','','line label');for(const h of ['Client / Session','Date','Stage','Status','Package'])head.append(node('span',h));list.append(head);
+ for(const x of rows){
+ const b=node('button','','line'),name=node('div','','name');name.append(node('em',x.client),node('span',[x.kind,x.location].filter(Boolean).join(' · '),'sub'));
+ const date=x.day?new Date(x.day+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'Date pending';
+ b.append(name,node('span',date,'date'),node('span',x.stage),node('i',x.state,x.state.toLowerCase()),node('span',+x.price?money(x.price):'Unpriced','amount'),node('span','›','arrow'));b.onclick=()=>edit(data.indexOf(x));list.append(b)}
+ if(!rows.length){const empty=node('div','No matching projects.');empty.id='empty';list.append(empty)}
+}
+for(const [key,values] of [['stage',stages],['kind',types]])for(const v of values)fields[key].add(new Option(v,v));
+function calc(){fields.deposit.max=fields.price.value||0;const diff=Math.round(fields.price.value*100)-Math.round(fields.deposit.value*100);$('output').textContent=diff<0?'Retainer exceeds the package price.':'After retainer · '+money(diff/100)+' remaining'}
+function edit(i){editing=i;form.reset();$('h2').textContent=i<0?'New inquiry':'Edit project';$('#remove').hidden=i<0;
+ for(const [key,val] of Object.entries(data[i]||{kind:'Wedding',price:0,deposit:0}))fields[key].value=val;
+ calc();modal.showModal()}
+form.oninput=calc;form.onsubmit=e=>{e.preventDefault();const obj=Object.fromEntries(new FormData(form));if(editing<0)data.unshift(obj);else data[editing]=obj;modal.close();clearFilters();save()};
+function clearFilters(){stage='All';$('#filter').value=$('#search').value=''}
+$('#remove').onclick=()=>{if(confirm('Delete this preview project?')){data.splice(editing,1);modal.close();save()}};
+$('#reset').onclick=()=>{if(confirm('Replace all local edits with original samples?')){data=structuredClone(samples);clearFilters();save()}};
+$('#add').onclick=()=>edit(-1);$('#close').onclick=()=>modal.close();$('#search').oninput=$('#filter').onchange=render;render()
+</script></html>
