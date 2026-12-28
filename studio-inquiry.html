@@ -33,9 +33,6 @@ button[type=submit]:hover{background:#dedede;border-color:#dedede}
 
 .compact,.dates{gap:12px 16px}
 .compact label.full{grid-column:auto}
-.compact label:has([name=partner]):not([hidden]){grid-column:1/-1}
-.compact:has([name=partner]:enabled) label:has([name=kind]){grid-column:1/-1}
-.compact:has([name=partner]:enabled) label:has([name=partner]){grid-column:auto}
 .compact label:has([name=eventName]):not([hidden]){grid-column:1/-1}
 .compact:has([name=company]:enabled) label:has([name=eventName]){grid-column:auto}
 .dates{grid-template-columns:1.3fr 1fr 1fr;padding:0;border:0;background:transparent;margin:14px 0 0}
@@ -53,8 +50,7 @@ summary{font-size:14px;font-weight:500;padding:14px 0;cursor:pointer}
 <form id="request">
 <div class="fields compact">
 <label>Type of shoot<span class="required-mark" aria-hidden="true">*</span><select name="kind" required><option value="">Select a service</option><option>Wedding</option><option>Engagement</option><option>Elopement</option><option>Portrait</option><option>Family</option><option>Maternity</option><option>Graduation</option><option>Corporate</option><option>Event</option><option>Other</option></select></label>
-<label>Your full name<span class="required-mark" aria-hidden="true">*</span><input name="name" required maxlength="100" autocomplete="name"></label>
-<label hidden>Partner’s full name<span class="required-mark" aria-hidden="true">*</span><input name="partner" disabled pattern=".*\S.*" maxlength="100"></label>
+<label><span id="nameLabel">Your full name</span><span class="required-mark" aria-hidden="true">*</span><input name="name" required maxlength="100" autocomplete="name"></label>
 <label hidden>Company or organization<span class="required-mark" aria-hidden="true">*</span><input name="company" disabled pattern=".*\S.*" maxlength="100" autocomplete="organization"></label>
 <label hidden>Event name<span class="required-mark" aria-hidden="true">*</span><input name="eventName" disabled pattern=".*\S.*" maxlength="100"></label>
 <label>Email<span class="required-mark" aria-hidden="true">*</span><input name="email" type="email" required maxlength="254" autocomplete="email"></label>
@@ -86,4 +82,4 @@ const service = new URLSearchParams(location.search).get('kind')
 const selector = document.querySelector('[name=kind]')
 if ([...selector.options].some(option=>option.value===service)) selector.value=service
 </script>
-<script src="/studio-form.js?v=3"></script></html>
+<script src="/studio-form.js?v=6"></script></html>

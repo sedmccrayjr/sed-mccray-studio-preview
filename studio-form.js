@@ -2,8 +2,8 @@ const find=id=>document.getElementById(id),form=find('request'),days=find('days'
 function showQuestions(){
  const fields=form.elements,kind=fields.kind.value
  const couple=['Wedding','Engagement'].includes(kind),event=['Corporate','Event'].includes(kind)
- fields.namedItem('name').closest('label').classList.toggle('full',!couple)
- for(const [key,visible] of Object.entries({partner:couple,company:kind==='Corporate',eventName:event,guests:event||kind==='Wedding'||kind==='Elopement'})){
+ find('nameLabel').textContent=couple?'Your name(s)':'Your full name'
+ for(const [key,visible] of Object.entries({company:kind==='Corporate',eventName:event,guests:event||kind==='Wedding'||kind==='Elopement'})){
   const field=fields.namedItem(key)
   field.required=visible && key!=='guests'
   field.disabled=!visible
