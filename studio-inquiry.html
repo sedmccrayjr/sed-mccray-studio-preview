@@ -29,27 +29,27 @@ button[type=submit]:hover{background:#dedede;border-color:#dedede}
 #err{color:#ffb9b9}
 #sent{background:#171717;border-color:var(--paper)}
 @media(forced-colors:active){:focus-visible{outline:2px solid Highlight}}
+.required-mark{color:#ffaaa3;font-weight:700;margin-left:.22em}
 </style>
 <main><article>
 <form id="request">
-<p>All fields are required unless marked optional.</p>
 <section><h2>01 &nbsp; About you</h2><div class="fields">
-<label class="full">Type of shoot<select name="kind" required><option value="">Select a service</option><option>Wedding</option><option>Engagement</option><option>Elopement</option><option>Portrait</option><option>Family</option><option>Maternity</option><option>Graduation</option><option>Corporate</option><option>Event</option><option>Other</option></select></label>
-<label class="full">Your full name<input name="name" required maxlength="100" autocomplete="name"></label>
-<label hidden>Partner’s full name<input name="partner" disabled pattern=".*\S.*" maxlength="100"></label>
-<label>Email address<input name="email" type="email" required maxlength="254" autocomplete="email"></label>
-<label>Phone<input name="phone" required pattern=".*\S.*" type="tel" maxlength="40" autocomplete="tel"></label>
-<label hidden class="full">Company or organization<input name="company" disabled pattern=".*\S.*" maxlength="100" autocomplete="organization"></label>
+<label class="full">Type of shoot<span class="required-mark" aria-hidden="true">*</span><select name="kind" required><option value="">Select a service</option><option>Wedding</option><option>Engagement</option><option>Elopement</option><option>Portrait</option><option>Family</option><option>Maternity</option><option>Graduation</option><option>Corporate</option><option>Event</option><option>Other</option></select></label>
+<label class="full">Your full name<span class="required-mark" aria-hidden="true">*</span><input name="name" required maxlength="100" autocomplete="name"></label>
+<label hidden>Partner’s full name<span class="required-mark" aria-hidden="true">*</span><input name="partner" disabled pattern=".*\S.*" maxlength="100"></label>
+<label>Email address<span class="required-mark" aria-hidden="true">*</span><input name="email" type="email" required maxlength="254" autocomplete="email"></label>
+<label>Phone<span class="required-mark" aria-hidden="true">*</span><input name="phone" required pattern=".*\S.*" type="tel" maxlength="40" autocomplete="tel"></label>
+<label hidden class="full">Company or organization<span class="required-mark" aria-hidden="true">*</span><input name="company" disabled pattern=".*\S.*" maxlength="100" autocomplete="organization"></label>
 </div></section>
 <section><h2>02 &nbsp; Event or session details</h2>
 <div class="fields">
-<label hidden class="full">Event name<input name="eventName" disabled pattern=".*\S.*" maxlength="100"></label>
+<label hidden class="full">Event name<span class="required-mark" aria-hidden="true">*</span><input name="eventName" disabled pattern=".*\S.*" maxlength="100"></label>
 <label hidden class="full">Estimated guests <i>(optional)</i><input name="guests" type="number" min="1" max="1000000"></label>
-<label class="full">Venue name and address<input name="location" required maxlength="200" placeholder="Venue, street, city and state, or city if undecided"></label></div></section>
+<label class="full">Venue name and address<span class="required-mark" aria-hidden="true">*</span><input name="location" required maxlength="200" placeholder="Venue, street, city and state, or city if undecided"></label></div></section>
 <section><h2>03 &nbsp; Dates &amp; coverage</h2><p>Use the local time at your venue. Add another date for each day with its own hours.</p>
 <div id="days"></div><button type="button" id="add">＋ Add another day</button>
 </section><section><h2>04 &nbsp; A few more details</h2>
-<div class="fields"><label class="full">How did you find us?<input name="source" required list="sources" maxlength="100" placeholder="Select or type a referral"></label>
+<div class="fields"><label class="full">How did you find us?<span class="required-mark" aria-hidden="true">*</span><input name="source" required list="sources" maxlength="100" placeholder="Select or type a referral"></label>
 <datalist id="sources"><option>Google</option><option>Instagram</option><option>Friend or family</option><option>Venue or planner</option><option>Returning client</option><option>Other</option></datalist>
 <label class="full">Message <i>(optional)</i><textarea name="message" maxlength="2500" rows="4" placeholder="Tell us what matters most, any special requests or how flexible your dates are."></textarea></label></div></section>
 <input hidden name="website" tabindex="-1" autocomplete="off"><div role="alert" id="err"></div>
@@ -58,8 +58,8 @@ button[type=submit]:hover{background:#dedede;border-color:#dedede}
 </article></main>
 <template id="day"><div class="dates">
 <header class="full"><b></b><button type="button">Remove</button></header>
-<label class="full">Event date<input type="date" required></label>
-<label>Start time<input type="time" required></label><label>End time<input type="time" required></label>
+<label class="full">Event date<span class="required-mark" aria-hidden="true">*</span><input type="date" required></label>
+<label>Start time<span class="required-mark" aria-hidden="true">*</span><input type="time" required></label><label>End time<span class="required-mark" aria-hidden="true">*</span><input type="time" required></label>
 <label class="full"><input type="checkbox">Ends the next day</label><output class="full"></output>
 <label class="full">Different venue for this day <i>(optional)</i><input maxlength="200"></label>
 </div></template>
