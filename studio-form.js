@@ -1,4 +1,12 @@
 const find=id=>document.getElementById(id),form=find('request'),days=find('days'),add=find('add'),err=find('err'),ticket=crypto.randomUUID()
+function showSource(){
+ const other=form.elements.source.value==='Other',detail=find('sourceDetail')
+ detail.disabled=!other
+ detail.closest('label').hidden=!other
+}
+form.elements.source.addEventListener('change',showSource)
+window.addEventListener('pageshow',showSource)
+showSource()
 function showQuestions(){
  const fields=form.elements,kind=fields.kind.value
  const couple=['Wedding','Engagement'].includes(kind),event=['Corporate','Event'].includes(kind)
@@ -77,6 +85,7 @@ form.onsubmit=async e=>{
  const data=Object.fromEntries([...new FormData(form)].map(([k,v])=>[k,v.trim()]))
  if(data.website)return
  delete data.website
+ if(data.source==='Other'&&find('sourceDetail').value.trim())data.source='Other: '+find('sourceDetail').value.trim()
  if(!data.name||!data.location||!data.source){err.textContent='Enter your name, location and how you found us.';return}
  const slots=schedule()
  if(!form.reportValidity())return

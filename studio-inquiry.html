@@ -82,8 +82,8 @@ html.solo{overflow:auto}
 <label>Email<span class="required-mark" aria-hidden="true">*</span><input name="email" type="email" required maxlength="254" autocomplete="email"></label>
 <label>Phone<span class="required-mark" aria-hidden="true">*</span><input name="phone" required pattern=".*\S.*" type="tel" maxlength="40" autocomplete="tel"></label>
 <label>Venue or city<span class="required-mark" aria-hidden="true">*</span><input name="location" required maxlength="200" placeholder="Address or city if undecided"></label>
-<label>How did you find us?<span class="required-mark" aria-hidden="true">*</span><input name="source" required list="sources" maxlength="100" placeholder="Select or type"></label>
-<datalist id="sources"><option>Google</option><option>Instagram</option><option>Friend or family</option><option>Venue or planner</option><option>Returning client</option><option>Other</option></datalist>
+<label>How did you find us?<span class="required-mark" aria-hidden="true">*</span><select name="source" required><option value="">Select a source</option><option>Google</option><option>Instagram</option><option>Friend or family</option><option>Venue or planner</option><option>Returning client</option><option>Other</option></select></label>
+<label hidden class="full">Other source <i>(optional)</i><input id="sourceDetail" maxlength="93" disabled placeholder="Where did you hear about us?"></label>
 </div>
 <div id="days"></div><button type="button" id="add">＋ Add another day</button>
 <details class="extras"><summary>Add a message or details <i>(optional)</i></summary><div class="fields">
@@ -152,4 +152,4 @@ if (service==='Corporate') {
  request.querySelector('[type=submit]').textContent='Request a quote →'
 }
 </script>
-<script src="/studio-form.js?v=12"></script></html>
+<script src="/studio-form.js?v=13"></script></html>
