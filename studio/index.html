@@ -3,22 +3,28 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f8f7f2;color:#233e34;font:14px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif}header,section,.row,nav,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{background:#17392f;color:white;padding:20px 5%;justify-content:space-between}strong,h1,h2{font:normal 26px Georgia;letter-spacing:-.04em;margin:0}small,.label{font:600 10px/1.5 Arial;letter-spacing:.16em;text-transform:uppercase}header small{color:#e2d8b9}main{width:min(90%,1260px);margin:42px auto}h1{font-size:clamp(40px,5vw,64px)}section,footer{justify-content:space-between}button,input,select,textarea{font:inherit;border:1px solid #d6dbd2;border-radius:7px;background:#fffefa;color:inherit;padding:11px 14px;min-width:0}button,select{cursor:pointer}button:hover,button:focus-visible{border-color:#547461;background:#ebeee6}.primary,.on,.primary:hover{background:#204a3e;color:white}.primary:hover{background:#32614f}.primary{padding:14px 22px}nav{margin:24px 0;gap:6px}nav button{flex:auto;padding:12px 9px;font-size:13px}nav b{margin-left:6px;opacity:.72}#search{width:min(100%,300px)}#list{background:white;border:1px solid #e3e4db;border-radius:12px;overflow:hidden;margin:16px 0}.line{display:grid;grid-template-columns:2.2fr 1.25fr 1.35fr 1.25fr 1fr 15px;gap:12px;align-items:center;text-align:left;width:100%;padding:18px 22px;border:0;border-bottom:1px solid #ebede6;border-radius:0;overflow-wrap:anywhere}.line:last-child{border:0}.line.label{background:#efefe8;color:#627064;padding-block:13px}.line em{font:19px Georgia}.line i{font-style:normal;background:#e3efe5;color:#28583c;border-radius:20px;padding:5px 11px;font-size:12px;justify-self:start}.line i.lead{background:#f7eddc;color:#825825}p,footer,span.sub{color:#68746b;font-size:13px}span.sub{display:block;margin-top:4px}dialog{padding:25px;border:none;border-radius:16px;background:#f8f7f2;color:inherit;width:min(94%,585px)}dialog::backdrop{background:#0d211cc2}form{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{display:grid;gap:5px;font-size:13px;min-width:0}form section,form footer,.wide{grid-column:1/-1}textarea{resize:vertical}.quiet{background:none;border-color:transparent;text-decoration:underline}output{padding:12px;background:#e6ece2;border-radius:8px}#empty{padding:30px;text-align:center}
 @media(max-width:780px){main{margin:24px auto}.line{grid-template-columns:1fr 1fr;padding:15px;gap:8px}.line .name{grid-column:1/-1}.line.label,.arrow{display:none}.line i{grid-column:2;grid-row:2}.line .date{grid-row:3}.line .amount{text-align:right}nav{flex-wrap:nowrap;overflow:auto}nav button{white-space:nowrap}#search{flex:1;width:120px}header strong{font-size:22px}form{gap:10px}dialog{padding:16px}input,select,textarea{font-size:16px;padding:9px}form select{width:100%}}
+body{font-size:16px}small,.label{font-size:12px}label,nav button{font-size:14px}select{appearance:none;padding-right:32px;background:linear-gradient(45deg,transparent 50%,#234437 50%) right 17px center/5px 5px no-repeat,linear-gradient(135deg,#234437 50%,transparent 50%) right 12px center/5px 5px no-repeat,#fffefa}
+header .row{gap:4px}header button{color:#f9faf7;background:none;border:none;padding:9px 13px}header button:hover,header button[aria-pressed=true]{background:#376052}#stats{display:grid;grid-template-columns:repeat(4,1fr);margin:24px 0;border:1px solid #d8ded5;border-radius:12px;background:#fffefa;padding:20px 0}#stats div{padding:0 22px;border-right:1px solid #d8ded5;min-width:0}#stats div:last-child{border:0}#stats strong{display:block;font-size:32px;font-variant-numeric:lining-nums;overflow-wrap:anywhere}#stats span{font-size:14px;color:#4d655b}#client article{background:white;border:1px solid #d8ded5;border-radius:10px;padding:20px;margin:16px 0}article section{margin:12px 0}#client h2{overflow-wrap:anywhere;font-size:34px}#client p{font-size:16px;overflow-wrap:anywhere;white-space:pre-wrap}#client button.primary{width:100%}#client footer{margin-top:14px}#client [hidden], [hidden]{display:none!important}.line:hover{background:#eff4eb}button.on:hover{background:#315747}
+@media(max-width:780px){header{gap:6px}header .row{order:3;width:100%;justify-content:space-between}header button{padding:8px;font-size:14px}header small{font-size:12px}#stats{grid-template-columns:1fr 1fr;row-gap:15px}#stats div:nth-child(2){border:0}#stats div{padding:0 12px}#stats strong{font-size:25px}#filter{max-width:46%}nav{margin:14px 0}form footer button{flex:auto}form label input{width:100%}.line{font-size:14px}#client article{padding:14px}#client h2{font-size:28px}}
+nav button{flex:1 0 auto}#search{width:300px}#filter{width:155px}#list .line{grid-template-columns:minmax(0,2.2fr) 1.25fr 1.35fr 1.25fr 1fr}#list .arrow{display:none}#client hr{border:0;border-top:1px solid #dde3dd}dialog{max-height:92dvh}#stats strong{letter-spacing:-.02em}
+@media(max-width:780px){#list .line{grid-template-columns:1fr 1fr}#search{width:110px;flex:1}section .row{width:100%}#filter{max-width:48%;width:145px}nav{padding-bottom:5px}nav button{padding:10px 13px}form{grid-template-columns:repeat(2,minmax(0,1fr))}form select{padding-left:6px}#stats{margin:14px 0}}
 </style>
-<header><strong>Sed McCray Studio</strong><small>Workspace &nbsp; / &nbsp; Preview</small></header>
+<header><strong>Sed McCray Studio</strong><div class="row" id="views"><button>Projects</button><button>Schedule</button><button>Invoices</button></div><small>Private preview</small></header>
 <main><section><div><small>Studio management</small><h1>Projects</h1></div><button id="add" class="primary">＋ New inquiry</button></section>
-<p id="notice">Sample data only. Changes stay in this browser. No emails or payments are sent.</p>
-<nav aria-label="Project stages"></nav>
+<p id="notice">Use fictional details only. Edits stay in this browser. Approvals and payments are simulated. No emails are sent.</p>
+<div id="stats"></div><nav aria-label="Project stages"></nav>
 <section><div class="row"><input id="search" type="search" placeholder="Find a client or project" aria-label="Find a client or project"><select id="filter" aria-label="Booking status"><option value="">All statuses</option><option>Lead</option><option>Booked</option></select></div><div id="summary" aria-live="polite"></div></section>
-<div id="list"></div><footer>Open a project to edit its stage, notes or payment plan.<button class="quiet" id="reset">Reset demo</button></footer></main>
+<div id="list"></div><footer>Open a project to edit it or test the client view.<button class="quiet" id="reset">Reset demo</button></footer></main>
 <dialog><form id="editor"><section><h2>New inquiry</h2><button type="button" id="close" aria-label="Close">✕</button></section>
 <label class="wide">Client name<input name="client" required maxlength="90" pattern=".*\S.*" autocomplete="off"></label>
-<label>Project type<select name="kind"></select></label><label>Session date<input type="date" name="day"></label>
+<label class="wide">Contact email<input type="email" name="email" placeholder="sample@example.com" maxlength="160" autocomplete="off"></label><label>Project type<select name="kind"></select></label><label>Session date<input type="date" name="day"></label>
 <label class="wide">Location<input name="location" maxlength="130"></label>
 <label>Pipeline stage<select name="stage"></select></label><label>Booking status<select name="state"><option>Lead</option><option>Booked</option></select></label>
-<label>Package price ($)<input name="price" type="number" min="0" step=".01" max="9999999" required></label><label>Retainer ($)<input name="deposit" type="number" min="0" step=".01" required></label>
-<output class="wide"></output><label class="wide">Notes and next steps<textarea name="notes" rows="3" maxlength="2000"></textarea></label>
-<footer><button type="button" class="quiet" id="remove">Delete sample</button><button class="primary">Save project</button></footer>
+<label class="wide">Proposal details visible to the client<textarea name="offer" placeholder="Coverage, deliverables and turnaround" maxlength="1000" rows="2"></textarea></label><label>Package price ($)<input name="price" type="number" min="0" step=".01" max="9999999" required></label><label>Retainer ($)<input name="deposit" type="number" min="0" step=".01" required></label>
+<output class="wide"></output><label class="wide">Private notes and next steps<textarea name="notes" rows="3" maxlength="2000"></textarea></label>
+<button class="wide" id="preview" type="submit">Save &amp; view as client</button><footer><button type="button" class="quiet" id="remove">Delete sample</button><button class="primary">Save project</button></footer>
 </form></dialog>
+<dialog id="client"><section><small>Client view · Simulation</small><button id="dismiss" aria-label="Close client view">✕</button></section><article><small id="service"></small><h2 id="who"></h2><p id="where"></p><p id="description"></p><hr><div id="bill"></div></article><p id="progress" aria-live="polite"></p><button class="primary" id="next"></button><footer><button id="back">Edit project</button><button id="undo" class="quiet">Reset simulation</button></footer></dialog>
 <script>
 const $=s=>document.querySelector(s), form=$('form'), fields=form.elements, modal=$('dialog');
 const stages=['New','Proposal','Con + Ret Done','Planning','Delivery','Completed','Ongoing'];
@@ -33,7 +39,11 @@ const samples=[
 ['Ellis Lane','Maternity','Burbank',5,750,250,'Gallery delivered.'],
 ['Cedar Collective','Event','Anaheim',6,1800,600,'Confirm next event date.']
 ].map(([client,kind,location,i,price,deposit,notes],j)=>({client,kind,location,stage:stages[i],state:i<2?'Lead':'Booked',price,deposit,notes,day:j?'2027-0'+j+'-12':''}));
-const key='sed.studio.preview.v1',money=n=>Number(n).toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:0,maximumFractionDigits:2});
+const key='sed.studio.preview.v2',money=n=>Number(n).toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:0,maximumFractionDigits:2});
+const cents=n=>Math.round(Number(n)*100),paid=x=>x.full?cents(x.price):x.retained?cents(x.deposit):0,due=x=>cents(x.price)-paid(x);
+for(const x of samples){x.email=x.client.split(' ')[0].toLowerCase()+'@example.com';x.offer=x.kind+' photography, edited images and a private online gallery.';if(x.state==='Booked'){x.approved=x.retained=true;x.full=['Delivery','Completed'].includes(x.stage)}}
+let view='Projects';
+for(const b of document.querySelectorAll('#views button'))b.onclick=()=>{view=b.textContent;clearFilters();render()};
 let data=structuredClone(samples),stage='All',editing=-1;
 try{data=JSON.parse(localStorage.getItem(key))||data}catch{}
 function save(){try{localStorage.setItem(key,JSON.stringify(data))}catch{$('#notice').textContent='Storage unavailable. Sample edits last until refresh only.'}render()}
@@ -41,24 +51,60 @@ function node(tag,value,cls=''){const el=document.createElement(tag);el.textCont
 function render(){
  const nav=$('nav'),list=$('#list');nav.replaceChildren();list.replaceChildren();
  const term=$('#search').value.toLowerCase().trim(),status=$('#filter').value;
- const matches=data.filter(x=>(!status||x.state===status)&&[x.client,x.location,x.kind].join(' ').toLowerCase().includes(term));
+ $('h1').textContent=view;
+ for(const b of document.querySelectorAll('#views button'))b.setAttribute('aria-pressed',view===b.textContent);
+ const booked=data.filter(x=>x.state==='Booked'), invoiced=data.filter(x=>x.approved);
+ const stats=$('#stats');stats.replaceChildren();
+ for(const [label,value] of [['Leads',data.length-booked.length],['Booked',booked.length],['Simulated paid',money(invoiced.reduce((a,x)=>a+paid(x),0)/100)],['Balance due',money(invoiced.reduce((a,x)=>a+due(x),0)/100)]]){
+ const tile=node('div','');tile.append(node('span',label),node('strong',value));stats.append(tile)}
+ const source=view==='Invoices'?invoiced:view==='Schedule'?data.filter(x=>x.day).sort((a,b)=>a.day.localeCompare(b.day)):data;
+ nav.hidden=view!=='Projects';
+ const matches=source.filter(x=>(!status||x.state===status)&&[x.client,x.location,x.kind,x.email].join(' ').toLowerCase().includes(term));
  for(const s of ['All',...stages]){
  const b=node('button',s,s===stage?'on':'');b.setAttribute('aria-pressed',s===stage);b.append(node('b',matches.filter(x=>s==='All'||s===x.stage).length));b.onclick=()=>{stage=s;render()};nav.append(b)}
  const rows=matches.filter(x=>stage==='All'||x.stage===stage);
  $('#summary').textContent=rows.length+' shown  ·  '+rows.filter(x=>x.state==='Booked').length+' booked';
- const head=node('div','','line label');for(const h of ['Client / Session','Date','Stage','Status','Package'])head.append(node('span',h));list.append(head);
+ const head=node('div','','line label');for(const h of (view==='Invoices'?['Client / Session','Session date','Paid','Invoice','Balance']:['Client / Session','Date','Stage','Status','Package']))head.append(node('span',h));list.append(head);
  for(const x of rows){
  const b=node('button','','line'),name=node('div','','name');name.append(node('em',x.client),node('span',[x.kind,x.location].filter(Boolean).join(' · '),'sub'));
  const date=x.day?new Date(x.day+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'Date pending';
- b.append(name,node('span',date,'date'),node('span',x.stage),node('i',x.state,x.state.toLowerCase()),node('span',+x.price?money(x.price):'Unpriced','amount'),node('span','›','arrow'));b.onclick=()=>edit(data.indexOf(x));list.append(b)}
- if(!rows.length){const empty=node('div','No matching projects.');empty.id='empty';list.append(empty)}
+ if(view==='Invoices')b.append(name,node('span',date,'date'),node('span',money(paid(x)/100)+' paid'),node('i',due(x)?'Open':'Paid',due(x)?'lead':''),node('span',money(due(x)/100),'amount'));
+ else b.append(name,node('span',date,'date'),node('span',x.stage),node('i',x.state,x.state.toLowerCase()),node('span',+x.price?money(x.price):'Unpriced','amount'),node('span','','arrow'));b.onclick=()=>{editing=data.indexOf(x);if(view==='Invoices')portal();else edit(editing)};list.append(b)}
+ if(!rows.length){const empty=node('div',view==='Invoices'?'No matching invoices. Approve a sample proposal in client view to create one.':'No matching projects.');empty.id='empty';list.append(empty)}
 }
 for(const [key,values] of [['stage',stages],['kind',types]])for(const v of values)fields[key].add(new Option(v,v));
-function calc(){fields.deposit.max=fields.price.value||0;const diff=Math.round(fields.price.value*100)-Math.round(fields.deposit.value*100);$('output').textContent=diff<0?'Retainer exceeds the package price.':'After retainer · '+money(diff/100)+' remaining'}
+function calc(){ $('#preview').disabled=!(+fields.price.value>0);fields.deposit.max=fields.price.value||0;const diff=Math.round(fields.price.value*100)-Math.round(fields.deposit.value*100);$('output').textContent=diff<0?'Retainer exceeds the package price.':'After retainer · '+money(diff/100)+' remaining'}
 function edit(i){editing=i;form.reset();$('h2').textContent=i<0?'New inquiry':'Edit project';$('#remove').hidden=i<0;
- for(const [key,val] of Object.entries(data[i]||{kind:'Wedding',price:0,deposit:0}))fields[key].value=val;
- calc();modal.showModal()}
-form.oninput=calc;form.onsubmit=e=>{e.preventDefault();const obj=Object.fromEntries(new FormData(form));if(editing<0)data.unshift(obj);else data[editing]=obj;modal.close();clearFilters();save()};
+ for(const [key,val] of Object.entries(data[i]||{kind:'Wedding',price:0,deposit:0}))if(fields.namedItem(key))fields.namedItem(key).value=val;
+ for(const k of ['client','kind','day','location','offer','price','deposit'])fields[k].disabled=!!data[i]?.approved;
+ $('#preview').textContent=data[i]?.approved?'View client invoice':'Save & view as client';
+ calc();modal.showModal();modal.scrollTop=0}
+form.oninput=calc;form.onsubmit=e=>{e.preventDefault();const obj={...data[editing],...Object.fromEntries(new FormData(form))};
+ if(editing<0){data.unshift(obj);editing=0;view='Projects'}else data[editing]=obj;
+ modal.close();clearFilters();save();if(e.submitter===$('#preview'))portal()};
+const client=$('#client');
+function portal(){
+ const x=data[editing],next=$('#next');
+ $('#who').textContent=x.client;$('#service').textContent=x.kind+(x.approved?' · Invoice':' · Proposal');
+ $('#where').textContent=[x.day||'Date pending',x.location].filter(Boolean).join(' · ');
+ $('#description').textContent=x.offer||'Photography session';
+ const bill=$('#bill');bill.replaceChildren();
+ for(const [title,value] of [['Package',cents(x.price)],['Retainer',cents(x.deposit)],['Simulated payments',paid(x)],['Remaining',due(x)]]){
+ const row=node('section','');row.append(node('span',title),node('b',money(value/100)));bill.append(row)}
+ const amount=!x.retained&&+x.deposit?cents(x.deposit):due(x);
+ $('#progress').textContent=!x.approved?'Test approval creates a sample invoice. No binding agreement or charge.':due(x)?'Proposal approved. No card or bank details required.':'Paid in full in this simulation.';
+ next.hidden=!due(x);next.textContent=!x.approved?'Simulate approval':'Simulate '+(!x.retained&&+x.deposit?'retainer':'balance')+' · '+money(amount/100);
+ next.onclick=()=>{
+ if(!x.approved){x.original=[x.stage,x.state];x.approved=true;if(x.stage==='New')x.stage='Proposal'}
+ else{if(!x.retained&&+x.deposit)x.retained=true;else x.full=true;
+ if(['Proposal','New'].includes(x.stage))x.stage='Con + Ret Done';x.state='Booked'}
+ save();portal()};
+ $('#undo').hidden=!x.approved;
+ if(!client.open)client.showModal();client.scrollTop=0
+}
+$('#undo').onclick=()=>{if(confirm('Clear this simulated approval and payments?')){const x=data[editing];[x.stage,x.state]=x.original||['Proposal','Lead'];x.approved=x.retained=x.full=false;save();portal()}};
+$('#back').onclick=()=>{client.close();edit(editing)};
+$('#dismiss').onclick=()=>client.close();
 function clearFilters(){stage='All';$('#filter').value=$('#search').value=''}
 $('#remove').onclick=()=>{if(confirm('Delete this preview project?')){data.splice(editing,1);modal.close();save()}};
 $('#reset').onclick=()=>{if(confirm('Replace all local edits with original samples?')){data=structuredClone(samples);clearFilters();save()}};
