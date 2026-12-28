@@ -1,18 +1,51 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
 <title>Projects · Sed McCray Studio</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f2f7ff;color:#122e52;font:14px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif}header,section,.row,nav,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{background:#102e59;color:white;padding:20px 5%;justify-content:space-between}strong,h1,h2{font:normal 26px Georgia;letter-spacing:-.04em;margin:0}small,.label{font:600 10px/1.5 Arial;letter-spacing:.16em;text-transform:uppercase}header small{color:#b7d9ff}main{width:min(90%,1260px);margin:42px auto}h1{font-size:clamp(40px,5vw,64px)}section,footer{justify-content:space-between}button,input,select,textarea{font:inherit;border:1px solid #c5d5e9;border-radius:7px;background:#ffffff;color:inherit;padding:11px 14px;min-width:0}button,select{cursor:pointer}button:hover,button:focus-visible{border-color:#5287cb;background:#e8f2ff}.primary,.on,.primary:hover{background:#1859bc;color:white}.primary:hover{background:#104998}.primary{padding:14px 22px}nav{margin:24px 0;gap:6px}nav button{flex:auto;padding:12px 9px;font-size:13px}nav b{margin-left:6px;opacity:.72}#search{width:min(100%,300px)}#list{background:white;border:1px solid #d5e2f2;border-radius:12px;overflow:hidden;margin:16px 0}.line{display:grid;grid-template-columns:2.2fr 1.25fr 1.35fr 1.25fr 1fr 15px;gap:12px;align-items:center;text-align:left;width:100%;padding:18px 22px;border:0;border-bottom:1px solid #e4ecf6;border-radius:0;overflow-wrap:anywhere}.line:last-child{border:0}.line.label{background:#e8f1ff;color:#425f83;padding-block:13px}.line em{font:19px Georgia}.line i{font-style:normal;background:#dcedff;color:#114f99;border-radius:20px;padding:5px 11px;font-size:12px;justify-self:start}.line i.lead{background:#eeeaff;color:#534298}p,footer,span.sub{color:#536883;font-size:13px}span.sub{display:block;margin-top:4px}dialog{padding:25px;border:none;border-radius:16px;background:#f2f7ff;color:inherit;width:min(94%,585px)}dialog::backdrop{background:#071937b8}form{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{display:grid;gap:5px;font-size:13px;min-width:0}form section,form footer,.wide{grid-column:1/-1}textarea{resize:vertical}.quiet{background:none;border-color:transparent;text-decoration:underline}output{padding:12px;background:#e1efff;border-radius:8px}#empty{padding:30px;text-align:center}
+*{box-sizing:border-box}body{margin:0;background:#fafafa;color:#17181b;font:14px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif}header,section,.row,nav,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{background:#131416;color:white;padding:20px 5%;justify-content:space-between}strong,h1,h2{font:normal 26px Georgia;letter-spacing:-.04em;margin:0}small,.label{font:600 10px/1.5 Arial;letter-spacing:.16em;text-transform:uppercase}header small{color:#cccdd0}main{width:min(90%,1260px);margin:42px auto}h1{font-size:clamp(40px,5vw,64px)}section,footer{justify-content:space-between}button,input,select,textarea{font:inherit;border:1px solid #d9dadd;border-radius:7px;background:#ffffff;color:inherit;padding:11px 14px;min-width:0}button,select{cursor:pointer}button:hover,button:focus-visible{border-color:#797a7e;background:#f0f0f1}.primary,.on,.primary:hover{background:#17181a;color:white}.primary:hover{background:#292a2e}.primary{padding:14px 22px}nav{margin:24px 0;gap:6px}nav button{flex:auto;padding:12px 9px;font-size:13px}nav b{margin-left:6px;opacity:.72}#search{width:min(100%,300px)}#list{background:white;border:1px solid #e2e2e3;border-radius:12px;overflow:hidden;margin:16px 0}.line{display:grid;grid-template-columns:2.2fr 1.25fr 1.35fr 1.25fr 1fr 15px;gap:12px;align-items:center;text-align:left;width:100%;padding:18px 22px;border:0;border-bottom:1px solid #ececee;border-radius:0;overflow-wrap:anywhere}.line:last-child{border:0}.line.label{background:#f5f5f6;color:#545559;padding-block:13px}.line em{font:19px Georgia}.line i{font-style:normal;background:#eaeaec;color:#26272b;border-radius:20px;padding:5px 11px;font-size:12px;justify-self:start}.line i.lead{background:#ffffff;color:#424347}p,footer,span.sub{color:#606164;font-size:13px}span.sub{display:block;margin-top:4px}dialog{padding:25px;border:none;border-radius:16px;background:#fafafa;color:inherit;width:min(94%,585px)}dialog::backdrop{background:#11111499}form{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{display:grid;gap:5px;font-size:13px;min-width:0}form section,form footer,.wide{grid-column:1/-1}textarea{resize:vertical}.quiet{background:none;border-color:transparent;text-decoration:underline}output{padding:12px;background:#f1f1f2;border-radius:8px}#empty{padding:30px;text-align:center}
 @media(max-width:780px){main{margin:24px auto}.line{grid-template-columns:1fr 1fr;padding:15px;gap:8px}.line .name{grid-column:1/-1}.line.label,.arrow{display:none}.line i{grid-column:2;grid-row:2}.line .date{grid-row:3}.line .amount{text-align:right}nav{flex-wrap:nowrap;overflow:auto}nav button{white-space:nowrap}#search{flex:1;width:120px}header strong{font-size:22px}form{gap:10px}dialog{padding:16px}input,select,textarea{font-size:16px;padding:9px}form select{width:100%}}
-body{font-size:16px}small,.label{font-size:12px}label,nav button{font-size:14px}select{appearance:none;padding-right:32px;background:linear-gradient(45deg,transparent 50%,#254a77 50%) right 17px center/5px 5px no-repeat,linear-gradient(135deg,#254a77 50%,transparent 50%) right 12px center/5px 5px no-repeat,#ffffff}
-header .row{gap:4px}header button{color:#f6faff;background:none;border:none;padding:9px 13px}header button:hover,header button[aria-pressed=true]{background:#255695}#stats{display:grid;grid-template-columns:repeat(4,1fr);margin:24px 0;border:1px solid #d0dff0;border-radius:12px;background:#ffffff;padding:20px 0}#stats div{padding:0 22px;border-right:1px solid #d0dff0;min-width:0}#stats div:last-child{border:0}#stats strong{display:block;font-size:32px;font-variant-numeric:lining-nums;overflow-wrap:anywhere}#stats span{font-size:14px;color:#415e80}#client article{background:white;border:1px solid #d0dff0;border-radius:10px;padding:20px;margin:16px 0}article section{margin:12px 0}#client h2{overflow-wrap:anywhere;font-size:34px}#client p{font-size:16px;overflow-wrap:anywhere;white-space:pre-wrap}#client button.primary{width:100%}#client footer{margin-top:14px}#client [hidden], [hidden]{display:none!important}.line:hover{background:#eff6ff}button.on:hover{background:#104998}
+body{font-size:16px}small,.label{font-size:12px}label,nav button{font-size:14px}select{appearance:none;padding-right:32px;background:linear-gradient(45deg,transparent 50%,#444548 50%) right 17px center/5px 5px no-repeat,linear-gradient(135deg,#444548 50%,transparent 50%) right 12px center/5px 5px no-repeat,#ffffff}
+header .row{gap:4px}header button{color:#f9f9fa;background:none;border:none;padding:9px 13px}header button:hover,header button[aria-pressed=true]{background:#27282b}#stats{display:grid;grid-template-columns:repeat(4,1fr);margin:24px 0;border:1px solid #e0e0e2;border-radius:12px;background:#ffffff;padding:20px 0}#stats div{padding:0 22px;border-right:1px solid #e0e0e2;min-width:0}#stats div:last-child{border:0}#stats strong{display:block;font-size:32px;font-variant-numeric:lining-nums;overflow-wrap:anywhere}#stats span{font-size:14px;color:#505155}#client article{background:white;border:1px solid #e0e0e2;border-radius:10px;padding:20px;margin:16px 0}article section{margin:12px 0}#client h2{overflow-wrap:anywhere;font-size:34px}#client p{font-size:16px;overflow-wrap:anywhere;white-space:pre-wrap}#client button.primary{width:100%}#client footer{margin-top:14px}#client [hidden], [hidden]{display:none!important}.line:hover{background:#f7f7f8}button.on:hover{background:#292a2e}
 @media(max-width:780px){header{gap:6px}header .row{order:3;width:100%;justify-content:space-between}header button{padding:8px;font-size:14px}header small{font-size:12px}#stats{grid-template-columns:1fr 1fr;row-gap:15px}#stats div:nth-child(2){border:0}#stats div{padding:0 12px}#stats strong{font-size:25px}#filter{max-width:46%}nav{margin:14px 0}form footer button{flex:auto}form label input{width:100%}.line{font-size:14px}#client article{padding:14px}#client h2{font-size:28px}}
-nav button{flex:1 0 auto}#search{width:300px}#filter{width:155px}#list .line{grid-template-columns:minmax(0,2.2fr) 1.25fr 1.35fr 1.25fr 1fr}#list .arrow{display:none}#client hr{border:0;border-top:1px solid #d7e3f2}dialog{max-height:92dvh}#stats strong{letter-spacing:-.02em}
+nav button{flex:1 0 auto}#search{width:300px}#filter{width:155px}#list .line{grid-template-columns:minmax(0,2.2fr) 1.25fr 1.35fr 1.25fr 1fr}#list .arrow{display:none}#client hr{border:0;border-top:1px solid #dedee1}dialog{max-height:92dvh}#stats strong{letter-spacing:-.02em}
 @media(max-width:780px){#list .line{grid-template-columns:1fr 1fr}#search{width:110px;flex:1}section .row{width:100%}#filter{max-width:48%;width:145px}nav{padding-bottom:5px}nav button{padding:10px 13px}form{grid-template-columns:repeat(2,minmax(0,1fr))}form select{padding-left:6px}#stats{margin:14px 0}}
-:focus-visible{outline:3px solid #548de2;outline-offset:2px}::selection{background:#c4e0ff;color:#102e59}</style>
-<header><strong>Sed McCray Studio</strong><div class="row" id="views"><button>Projects</button><button>Schedule</button><button>Invoices</button></div><small>Private preview</small></header>
-<main><section><div><small>Studio management</small><h1>Projects</h1></div><button id="add" class="primary">＋ New inquiry</button></section>
+:focus-visible{outline:3px solid #367cec;outline-offset:2px}::selection{background:#c1dcff;color:#131416}
+#add,#next{background:#185cca;border-color:#185cca}#add:hover,#next:hover{background:#124ba7}
+.line i.lead{border:1px solid #dcdce0}header{display:none}
+aside{position:fixed;inset:0 auto 0 0;width:238px;background:#131416;color:#dadbdf;padding:18px 10px;overflow:auto;z-index:5;scrollbar-width:thin}
+aside strong{display:block;font-size:23px;color:white;padding:6px 10px 20px}
+aside button{display:flex;align-items:center;text-align:left;width:100%;background:none;border:0;gap:14px;padding:10px 13px;line-height:23px;border-radius:5px}
+aside button:hover,aside button:focus-visible,aside button.active{background:#242527;color:white}
+aside button.active{box-shadow:inset 3px 0 #599aff}
+aside hr{border:0;border-top:1px solid #303135;margin:12px 0}
+aside svg{width:19px;height:19px;flex:none}
+aside button[aria-expanded]:after{content:'';width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 6px 0 auto}
+aside button[aria-expanded=true]:after{transform:rotate(225deg);margin-top:5px}
+aside .subitem{padding:7px 0 7px 46px;color:#caccd2;font-size:14px}
+aside small{display:block;color:#acadb1;padding:18px 12px;font-size:12px}
+main{width:min(calc(100% - 310px),1300px);margin:40px auto 40px max(274px,calc(50% - 531px))}
+#extra{background:white;border:1px solid #dedee1;border-radius:10px;margin-top:22px;overflow:hidden}
+#extra section{padding:18px 22px;overflow-wrap:anywhere}
+#extra section+section{border-top:1px solid #eee}
+#extra p{margin:5px 0 0;font-size:15px;white-space:pre-wrap}
+#extra section div{min-width:0}
+#extra b{font-size:17px;font-weight:500}
+#shade{display:none}
+@media(max-width:1050px){
+header{display:flex;justify-content:start;padding:12px 5%;position:sticky;top:0;z-index:2}
+header button{font-size:22px;padding:2px 7px}header strong{font-size:22px}
+aside{display:none;width:min(82vw,264px)}
+body.open aside{display:block}
+body.open #shade{display:block;position:fixed;inset:0;width:100%;height:100%;border:0;background:#0006;z-index:4;border-radius:0}
+body.open{overflow:hidden}
+main{width:90%;margin:24px auto}
+}
+</style>
+<header><button id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="views">☰</button><strong>Sed McCray Studio</strong></header>
+<button id="shade" aria-label="Close menu" tabindex="-1"></button>
+<aside aria-label="Studio navigation"><strong>Sed McCray Studio</strong><div id="views" role="navigation"></div><small>Private preview</small></aside>
+<main><section><div><small>Studio · Private preview</small><h1>Projects</h1></div><button id="add" class="primary">＋ New inquiry</button></section>
 <p id="notice">Use fictional details only. Edits stay in this browser. Approvals and payments are simulated. No emails are sent.</p>
-<div id="stats"></div><nav aria-label="Project stages"></nav>
+<div id="extra" hidden></div><div id="stats"></div><nav aria-label="Project stages"></nav>
 <section><div class="row"><input id="search" type="search" placeholder="Find a client or project" aria-label="Find a client or project"><select id="filter" aria-label="Booking status"><option value="">All statuses</option><option>Lead</option><option>Booked</option></select></div><div id="summary" aria-live="polite"></div></section>
 <div id="list"></div><footer>Open a project to edit it or test the client view.<button class="quiet" id="reset">Reset demo</button></footer></main>
 <dialog><form id="editor"><section><h2>New inquiry</h2><button type="button" id="close" aria-label="Close">✕</button></section>
@@ -43,7 +76,72 @@ const key='sed.studio.preview.v2',money=n=>Number(n).toLocaleString('en-US',{sty
 const cents=n=>Math.round(Number(n)*100),paid=x=>x.full?cents(x.price):x.retained?cents(x.deposit):0,due=x=>cents(x.price)-paid(x);
 for(const x of samples){x.email=x.client.split(' ')[0].toLowerCase()+'@example.com';x.offer=x.kind+' photography, edited images and a private online gallery.';if(x.state==='Booked'){x.approved=x.retained=true;x.full=['Delivery','Completed'].includes(x.stage)}}
 let view='Projects';
-for(const b of document.querySelectorAll('#views button'))b.onclick=()=>{view=b.textContent;clearFilters();render()};
+const items=[
+['Home','M3 10 12 3 21 10V21H15V14H9V21H3Z'],
+['Projects','M3 7H21V20H3ZM8 7V4H16V7M3 14H21',['All projects','Leads','Bookings']],
+['Calendar','M3 6H21V21H3ZM7 3V8M17 3V8M3 11H21'],
+['Inbox','M3 5H21V19H3ZM3 5L12 13L21 5'],
+['Galleries','M3 3H21V21H3ZM3 18L9 12L13 16L21 8M8 8H9'],
+['Forms','M5 3H19V21H5ZM9 8H15M9 13H15',['Inquiry form','Proposals']],
+['Templates','M3 4H21V20H3ZM3 12H21M10 12V20'],
+['Services','M2 7H8M2 12H8M2 17H8M20 7C12 3 10 11 16 12S21 21 12 17M16 3V6M16 18V21'],
+['Automations','M14 2L4 14H11L10 22L20 9H13Z'],
+['Contacts','M18 8A6 6 0 1 1 6 8A6 6 0 1 1 18 8M3 22A9 8 0 0 1 21 22'],
+['More tools','M4 12H4.5M12 12H12.5M20 12H20.5',['Project notes','Unscheduled']],
+['Finance','M17 6C7 1 4 10 12 12S17 23 6 18M12 2V5M12 19V22',['Invoices','Payments']],
+['Reports','M3 20V12M9 20V4M15 20V9M21 20V6']];
+function drawer(open){
+ document.body.classList.toggle('open',open);$('#menu').setAttribute('aria-expanded',open);
+ $('main').inert=open;
+ if(open)$('aside button').focus();else if($('#menu').offsetWidth)$('#menu').focus()
+}
+$('#menu').onclick=()=>drawer(true);$('#shade').onclick=()=>drawer(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('open'))drawer(false)});
+matchMedia('(max-width:1050px)').onchange=()=>drawer(false);
+function go(label){
+ drawer(false);
+ if(label==='Inquiry form'){edit(-1);return}
+ view=['All projects','Leads','Bookings'].includes(label)?'Projects':label;
+ clearFilters();if(label==='Leads')$('#filter').value='Lead';if(label==='Bookings')$('#filter').value='Booked';
+ render();window.scrollTo(0,0)
+}
+for(const [name,path,children] of items){
+ const box=$('#views');if(['Galleries','Finance'].includes(name))box.append(node('hr',''));
+ const b=node('button',name);b.dataset.label=name;
+ b.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(name==='More tools'?4:2)+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg>');
+ box.append(b);
+ if(children){
+ const group=node('div','');group.hidden=true;box.append(group);b.setAttribute('aria-expanded','false');
+ b.onclick=()=>{group.hidden=!group.hidden;b.setAttribute('aria-expanded',!group.hidden)};
+ for(const label of children){const sub=node('button',label,'subitem');sub.dataset.label=label;sub.onclick=()=>go(label);group.append(sub)}
+ }else b.onclick=()=>go(name)
+}
+function panel(invoiced){
+ const box=$('#extra');box.replaceChildren();
+ function row(title,desc,action,fn){
+ const r=node('section',''),d=node('div','');d.append(node('b',title),node('p',desc));r.append(d);
+ if(fn){const btn=node('button',action);btn.onclick=fn;r.append(btn)}box.append(r)}
+ const project=(x,desc)=>row(x.client,desc,'Open project',()=>edit(data.indexOf(x)));
+ const ordered=data.filter(x=>x.day).sort((a,b)=>a.day.localeCompare(b.day));
+ switch(view){
+ case 'Home':
+ row('New inquiries',data.filter(x=>x.stage==='New').length+' in the New stage','See pipeline',()=>go('All projects'));
+ row('Open invoices',invoiced.filter(due).length+' with a balance','View invoices',()=>go('Invoices'));
+ for(const x of ordered.filter(x=>x.stage!=='Completed').slice(0,4))project(x,[x.day,x.kind,x.location].join(' · '));break;
+ case 'Contacts':for(const x of [...data].sort((a,b)=>a.client.localeCompare(b.client)))project(x,x.email||'No email');break;
+ case 'Reports':for(const t of types){const a=data.filter(x=>x.kind===t);if(a.length)row(t,a.length+' projects · '+a.filter(x=>x.state==='Booked').length+' booked · '+money(a.reduce((n,x)=>n+paid(x),0)/100)+' simulated paid')}break;
+ case 'Payments':for(const x of invoiced.filter(paid))project(x,money(paid(x)/100)+' simulated paid · '+money(due(x)/100)+' remaining');break;
+ case 'Services':for(const t of types)row(t,data.filter(x=>x.kind===t).length+' projects','New inquiry',()=>{edit(-1);fields.kind.value=t});break;
+ case 'Templates':for(const t of types)row(t+' proposal',t+' photography, edited images and a private online gallery.','Use template',()=>{edit(-1);fields.kind.value=t;fields.offer.value=t+' photography, edited images and a private online gallery.'});break;
+ case 'Proposals':for(const x of data.filter(x=>+x.price))row(x.client,money(x.price)+(x.approved?' · Approved':' · Draft'),'Client view',()=>{editing=data.indexOf(x);portal()});break;
+ case 'Project notes':for(const x of data.filter(x=>x.notes))project(x,x.notes);break;
+ case 'Unscheduled':for(const x of data.filter(x=>!x.day))project(x,x.kind+' · Date pending');break;
+ case 'Galleries':row('Gallery delivery','Sample projects in Delivery or Completed. Gallery hosting is not connected.');for(const x of data.filter(x=>['Delivery','Completed'].includes(x.stage)))project(x,x.stage);break;
+ case 'Inbox':row('Email is disconnected','New inquiries are listed here for review. No messages are sent.');for(const x of data.filter(x=>x.stage==='New'))project(x,x.email||x.kind);break;
+ case 'Automations':for(const rule of ['New inquiry reply','Package follow-up','First payment follow-up','Wedding month-out call','Day-before reminder'])row(rule,'Preview only · Disabled');break
+ }
+ if(!box.children.length)row('No matching projects','Add a sample inquiry to get started.')
+}
 let data=structuredClone(samples),stage='All',editing=-1;
 try{data=JSON.parse(localStorage.getItem(key))||data}catch{}
 function save(){try{localStorage.setItem(key,JSON.stringify(data))}catch{$('#notice').textContent='Storage unavailable. Sample edits last until refresh only.'}render()}
@@ -52,12 +150,21 @@ function render(){
  const nav=$('nav'),list=$('#list');nav.replaceChildren();list.replaceChildren();
  const term=$('#search').value.toLowerCase().trim(),status=$('#filter').value;
  $('h1').textContent=view;
- for(const b of document.querySelectorAll('#views button'))b.setAttribute('aria-pressed',view===b.textContent);
+ const active=view==='Projects'?({Lead:'Leads',Booked:'Bookings'}[status]||'All projects'):view;
+ for(const b of document.querySelectorAll('#views button')){
+ const on=b.dataset.label===active||items.find(i=>i[0]===b.dataset.label)?.[2]?.includes(active);
+ b.classList.toggle('active',!!on);if(b.dataset.label===active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')
+ }
  const booked=data.filter(x=>x.state==='Booked'), invoiced=data.filter(x=>x.approved);
  const stats=$('#stats');stats.replaceChildren();
  for(const [label,value] of [['Leads',data.length-booked.length],['Booked',booked.length],['Simulated paid',money(invoiced.reduce((a,x)=>a+paid(x),0)/100)],['Balance due',money(invoiced.reduce((a,x)=>a+due(x),0)/100)]]){
  const tile=node('div','');tile.append(node('span',label),node('strong',value));stats.append(tile)}
- const source=view==='Invoices'?invoiced:view==='Schedule'?data.filter(x=>x.day).sort((a,b)=>a.day.localeCompare(b.day)):data;
+ const simple=!['Projects','Calendar','Invoices'].includes(view);
+ for(const el of [nav,nav.nextElementSibling,list,list.nextElementSibling])el.hidden=simple;
+ $('#stats').hidden=simple&&!['Home','Reports'].includes(view);
+ $('#extra').hidden=!simple;
+ if(simple){panel(invoiced);return}
+ const source=view==='Invoices'?invoiced:view==='Calendar'?data.filter(x=>x.day).sort((a,b)=>a.day.localeCompare(b.day)):data;
  nav.hidden=view!=='Projects';
  const matches=source.filter(x=>(!status||x.state===status)&&[x.client,x.location,x.kind,x.email].join(' ').toLowerCase().includes(term));
  for(const s of ['All',...stages]){
