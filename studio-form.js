@@ -17,7 +17,7 @@ showQuestions()
 const iso=date=>[date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-')
 function next(date){const d=new Date(date+'T12:00:00');d.setDate(d.getDate()+1);return iso(d)}
 function schedule(){
- const fixed=form.elements.kind.value==='Engagement'
+ const kind=form.elements.kind.value, fixed=['Portrait','Family','Engagement'].includes(kind)
  days.classList.toggle('fixed-hour',fixed)
  add.hidden=fixed
  const rows=[...days.children],result=[]
@@ -27,6 +27,10 @@ function schedule(){
   for(const input of [date,start,end,overnight,venue])input.disabled=row.hidden || (fixed && input!==date && input!==start)
   if(row.hidden)return
   end.closest('label').hidden=overnight.closest('label').hidden=fixed
+  start.required=!fixed
+  const startLabel=start.closest('label')
+  startLabel.querySelector('.required-mark').hidden=fixed
+  startLabel.querySelector('.optional-time').hidden=!fixed
   if(fixed){
    date.min=iso(new Date())
    start.classList.toggle('filled',!!start.value)
@@ -35,7 +39,8 @@ function schedule(){
    const minutes=start.value.slice(3,5)
    const endTime=String(finish).padStart(2,'0')+':'+minutes
    const label=(finish%12||12)+':'+minutes+(finish<12?' AM':' PM')
-   row.querySelector('output').textContent='1-hour engagement session'+(start.value?' · Ends at '+label+(hour===23?' the next day':''):'')
+   row.querySelector('output').textContent='1-hour '+kind.toLowerCase()+' session'+(start.value?' · Ends at '+label+(hour===23?' the next day':''):' · Leave blank and I’ll suggest a time.')
+   if(!start.value&&date.value)result.push({date:date.value,start:'',end:'',overnight:false,venue:''})
    if(start.value&&date.value)result.push({date:date.value,start:start.value,end:endTime,overnight:hour===23,venue:''})
    return
   }

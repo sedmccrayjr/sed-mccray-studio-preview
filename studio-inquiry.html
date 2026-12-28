@@ -97,7 +97,7 @@ html.solo{overflow:auto}
 <template id="day"><div class="dates">
 <header class="full"><b></b><button type="button">Remove</button></header>
 <label class="full">Date<span class="required-mark" aria-hidden="true">*</span><input type="date" required></label>
-<label>Start<span class="required-mark" aria-hidden="true">*</span><span class="time-slot"><input type="time" required><span class="time-hint" aria-hidden="true">2:00 PM</span></span></label><label>End<span class="required-mark" aria-hidden="true">*</span><span class="time-slot"><input type="time" required><span class="time-hint" aria-hidden="true">6:30 PM</span></span></label>
+<label>Start <i class="optional-time" hidden>(optional)</i><span class="required-mark" aria-hidden="true">*</span><span class="time-slot"><input type="time" required><span class="time-hint" aria-hidden="true">2:00 PM</span></span></label><label>End<span class="required-mark" aria-hidden="true">*</span><span class="time-slot"><input type="time" required><span class="time-hint" aria-hidden="true">6:30 PM</span></span></label>
 <label class="full"><input type="checkbox">Ends the next day</label><output class="full"></output>
 <label class="full">Different venue for this day <i>(optional)</i><input maxlength="200"></label>
 </div></template>
@@ -152,4 +152,4 @@ if (service==='Corporate') {
  request.querySelector('[type=submit]').textContent='Request a quote →'
 }
 </script>
-<script src="/studio-form.js?v=11"></script></html>
+<script src="/studio-form.js?v=12"></script></html>
