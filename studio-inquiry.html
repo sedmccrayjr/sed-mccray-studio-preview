@@ -48,9 +48,9 @@ summary{font-size:14px;font-weight:500;padding:14px 0;cursor:pointer}
 .time-slot{display:block;position:relative;margin-top:6px}
 .time-slot input[type=time]{margin:0}
 .time-hint{display:none;pointer-events:none;position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:16px;font-weight:400;white-space:nowrap;color:#b5b5b5}
-.time-slot input:invalid:not(:focus):not(.filled){color:transparent}
-.time-slot input:invalid:not(:focus):not(.filled)::-webkit-datetime-edit{opacity:0}
-.time-slot input:invalid:not(:focus):not(.filled)+.time-hint{display:block}
+.time-slot input:not(:focus):not(.filled){color:transparent}
+.time-slot input:not(:focus):not(.filled)::-webkit-datetime-edit{opacity:0}
+.time-slot input:not(:focus):not(.filled)+.time-hint{display:block}
 @media(max-width:505px){.time-hint{left:8px;font-size:14px}}
 @media(forced-colors:active){.time-hint{color:GrayText}}
 .corporate .compact label:has([name=source]){grid-column:1/-1}
@@ -70,6 +70,9 @@ html.solo{overflow:auto}
 #days.fixed-hour .dates>label:nth-child(2){grid-column:auto}
 #days.fixed-hour header{display:none}
 #days.fixed-hour output{color:inherit;font-weight:500}
+.fixed-hour .time-slot input:focus:not(.filled)+.time-hint{display:block;left:auto;right:0;top:-17px;font-size:13px}
+.fixed-hour .time-slot input:focus:not(.filled)+.time-hint::before{content:"e.g. "}
+@media(max-width:440px){.fixed-hour .time-slot input:focus:not(.filled)+.time-hint{position:static;transform:none;margin-top:4px}}
 </style>
 <main><article>
 <form id="request">
