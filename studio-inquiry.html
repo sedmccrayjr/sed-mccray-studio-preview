@@ -66,6 +66,10 @@ html.solo{overflow:auto}
 .solo .standalone{display:block}
 .solo .standalone h1{font:500 32px/1.2 Georgia,serif}
 .solo .standalone small{color:var(--paper)}
+#days.fixed-hour .dates{grid-template-columns:repeat(2,minmax(0,1fr))}
+#days.fixed-hour .dates>label:nth-child(2){grid-column:auto}
+#days.fixed-hour header{display:none}
+#days.fixed-hour output{color:inherit;font-weight:500}
 </style>
 <main><article>
 <form id="request">
@@ -148,4 +152,4 @@ if (service==='Corporate') {
  request.querySelector('[type=submit]').textContent='Request a quote →'
 }
 </script>
-<script src="/studio-form.js?v=9"></script></html>
+<script src="/studio-form.js?v=11"></script></html>
