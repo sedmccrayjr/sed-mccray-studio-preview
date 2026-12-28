@@ -5,6 +5,7 @@ function showQuestions(){
  fields.namedItem('name').closest('label').classList.toggle('full',!couple)
  for(const [key,visible] of Object.entries({partner:couple,company:kind==='Corporate',eventName:event,guests:event||kind==='Wedding'||kind==='Elopement'})){
   const field=fields.namedItem(key)
+  field.required=visible && key!=='guests'
   field.disabled=!visible
   field.closest('label').hidden=!visible
  }

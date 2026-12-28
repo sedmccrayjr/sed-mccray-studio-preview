@@ -32,17 +32,18 @@ button[type=submit]:hover{background:#dedede;border-color:#dedede}
 </style>
 <main><article>
 <form id="request">
+<p>All fields are required unless marked optional.</p>
 <section><h2>01 &nbsp; About you</h2><div class="fields">
 <label class="full">Type of shoot<select name="kind" required><option value="">Select a service</option><option>Wedding</option><option>Engagement</option><option>Elopement</option><option>Portrait</option><option>Family</option><option>Maternity</option><option>Graduation</option><option>Corporate</option><option>Event</option><option>Other</option></select></label>
 <label class="full">Your full name<input name="name" required maxlength="100" autocomplete="name"></label>
-<label hidden>Partner’s full name <i>(optional)</i><input name="partner" maxlength="100"></label>
+<label hidden>Partner’s full name<input name="partner" disabled pattern=".*\S.*" maxlength="100"></label>
 <label>Email address<input name="email" type="email" required maxlength="254" autocomplete="email"></label>
-<label>Phone <i>(optional)</i><input name="phone" type="tel" maxlength="40" autocomplete="tel"></label>
-<label hidden class="full">Company or organization <i>(optional)</i><input name="company" maxlength="100" autocomplete="organization"></label>
+<label>Phone<input name="phone" required pattern=".*\S.*" type="tel" maxlength="40" autocomplete="tel"></label>
+<label hidden class="full">Company or organization<input name="company" disabled pattern=".*\S.*" maxlength="100" autocomplete="organization"></label>
 </div></section>
 <section><h2>02 &nbsp; Event or session details</h2>
 <div class="fields">
-<label hidden class="full">Event name <i>(optional)</i><input name="eventName" maxlength="100"></label>
+<label hidden class="full">Event name<input name="eventName" disabled pattern=".*\S.*" maxlength="100"></label>
 <label hidden class="full">Estimated guests <i>(optional)</i><input name="guests" type="number" min="1" max="1000000"></label>
 <label class="full">Venue name and address<input name="location" required maxlength="200" placeholder="Venue, street, city and state, or city if undecided"></label></div></section>
 <section><h2>03 &nbsp; Dates &amp; coverage</h2><p>Use the local time at your venue. Add another date for each day with its own hours.</p>
@@ -69,4 +70,4 @@ const service = new URLSearchParams(location.search).get('kind')
 const selector = document.querySelector('[name=kind]')
 if ([...selector.options].some(option=>option.value===service)) selector.value=service
 </script>
-<script src="/studio-form.js?v=1"></script></html>
+<script src="/studio-form.js?v=3"></script></html>
