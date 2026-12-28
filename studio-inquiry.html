@@ -56,10 +56,14 @@ summary{font-size:14px;font-weight:500;padding:14px 0;cursor:pointer}
 .corporate .compact label:has([name=source]){grid-column:1/-1}
 .corporate #add{font-size:14px}
 .corporate .dates:only-child{margin-top:12px}
-.corporate .standalone{display:none}
+.specific .compact label:has([name=name]){grid-column:1/-1}
+.specific.corporate .compact label:has([name=name]){grid-column:auto}
+.service-options{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.service-options button{flex:1;padding:11px 10px}
+.service-options [aria-pressed=true]{color:var(--stone);background:var(--paper);border-color:var(--paper)}
 html.solo{overflow:auto}
 .solo main{max-width:800px;margin:auto;padding:28px 5vw}
-.solo .corporate .standalone{display:block}
+.solo .standalone{display:block}
 .solo .standalone h1{font:500 32px/1.2 Georgia,serif}
 .solo .standalone small{color:var(--paper)}
 </style>
@@ -96,18 +100,47 @@ html.solo{overflow:auto}
 <script>
 window.portalConfig={url:'https://dncsjkythrpzvnuvppyk.supabase.co',publishableKey:'sb_publishable_jzdVNh4uImvqZhcZ0h5q6A_iUtSEBP1'}
 
-const service = new URLSearchParams(location.search).get('kind')
+const params = new URLSearchParams(location.search)
+const service = params.get('kind')
 const selector = document.querySelector('[name=kind]')
-if ([...selector.options].some(option=>option.value===service)) selector.value=service
-if (service==='Corporate') {
- const request=selector.form,fields=request.elements
- request.classList.add('corporate')
+const request = selector.form, fields = request.elements
+const options = params.get('options')
+const choices = service !== 'Event' ? [] : options === 'events-portraits'
+  ? ['Event','Portrait','Family'] : ['Event','Family']
+if (['Wedding','Engagement','Portrait','Corporate','Event'].includes(service)) {
+ request.classList.add('specific')
  selector.closest('label').hidden=true
+ selector.value=service
  if (window.top===window.self) {
   document.documentElement.classList.add('solo')
-  request.querySelector('.standalone').hidden=false
-  document.title='Corporate quote · Sed McCray Studio'
+  const intro=request.querySelector('.standalone')
+  intro.hidden=false
+  const title=service==='Corporate'?'Corporate quote':choices.length?'Photography inquiry':service+' inquiry'
+  intro.querySelector('h1').textContent=title
+  document.title=title+' · Sed McCray Studio'
  }
+ if (choices.length) {
+  const group=document.createElement('div')
+  group.className='service-options'
+  group.setAttribute('role','group')
+  group.setAttribute('aria-label','Photography service')
+  for(const kind of choices){
+   const button=document.createElement('button')
+   button.type='button'
+   button.textContent=kind
+   button.setAttribute('aria-pressed',String(kind===service))
+   button.onclick=()=>{
+    selector.value=kind
+    selector.dispatchEvent(new Event('change',{bubbles:true}))
+    for(const item of group.children)item.setAttribute('aria-pressed',String(item===button))
+   }
+   group.append(button)
+  }
+  request.querySelector('.compact').before(group)
+ }
+}
+if (service==='Corporate') {
+ request.classList.add('corporate')
  const label=key=>fields.namedItem(key).closest('label')
  label('eventName').before(label('email'),label('phone'))
  fields.namedItem('message').placeholder='Photo priorities, deadlines or special requests'
