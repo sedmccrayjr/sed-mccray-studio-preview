@@ -7,6 +7,28 @@ label{display:block;font-size:13px;font-weight:600;min-width:0}i{font-style:norm
 @media(max-width:800px){aside{position:relative;height:185px;width:100%;background-position:center 45%}aside img{width:200px;left:6%;top:27px}aside span{display:none}main{margin:0;padding:27px 6vw 45px}}@media(max-width:505px){.fields{grid-template-columns:minmax(0,1fr)}.dates{padding:12px;gap:12px}.dates input{padding:7px!important}}
 [hidden]{display:none!important}
 html{overflow:hidden}main{margin:0;padding:clamp(14px,4vw,36px)}article{margin:auto}section:first-child{border:0;padding-top:0}#note{margin-bottom:0}#sent h2{margin:0 0 6px}
+/* Match the marketing site's stone, paper and ink palette. */
+:root{color-scheme:dark;--stone:#0c0c0c;--paper:#f8f8f7;--ink:#f4f4f4}
+html,body{background:var(--stone);color:var(--ink);font-family:"Helvetica Neue",Arial,sans-serif}
+main{padding:12px 4px 6px}
+article{max-width:none}
+section{border-color:#ffffff40;padding:28px 0}
+h2{font-size:20px;font-weight:500;color:var(--paper)}
+label{font-weight:500;font-size:14px}
+p,i{color:#ccc}
+input,textarea,select,button{color:var(--ink);background:#171717;border-color:#717171;border-radius:5px}
+::placeholder{color:#b5b5b5;opacity:1}
+.dates{background:#121212;border-color:#444;border-radius:6px}
+.dates output,.dates header button,#add{color:var(--ink)}
+#add{border-color:#858585;background:transparent}
+#add:hover,button:hover,.dates header button:hover{background:#303030}
+button[type=submit]{background:var(--paper);color:var(--stone);border-color:var(--paper);font-size:16px;font-weight:600}
+button[type=submit]:hover{background:#dedede;border-color:#dedede}
+:focus-visible{outline-color:#98bfff}
+.dates input[type=checkbox]{accent-color:var(--paper)}
+#err{color:#ffb9b9}
+#sent{background:#171717;border-color:var(--paper)}
+@media(forced-colors:active){:focus-visible{outline:2px solid Highlight}}
 </style>
 <main><article>
 <form id="request">
