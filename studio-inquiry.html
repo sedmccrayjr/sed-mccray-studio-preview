@@ -53,9 +53,19 @@ summary{font-size:14px;font-weight:500;padding:14px 0;cursor:pointer}
 .time-slot input:invalid:not(:focus):not(.filled)+.time-hint{display:block}
 @media(max-width:505px){.time-hint{left:8px;font-size:14px}}
 @media(forced-colors:active){.time-hint{color:GrayText}}
+.corporate .compact label:has([name=source]){grid-column:1/-1}
+.corporate #add{font-size:14px}
+.corporate .dates:only-child{margin-top:12px}
+.corporate .standalone{display:none}
+html.solo{overflow:auto}
+.solo main{max-width:800px;margin:auto;padding:28px 5vw}
+.solo .corporate .standalone{display:block}
+.solo .standalone h1{font:500 32px/1.2 Georgia,serif}
+.solo .standalone small{color:var(--paper)}
 </style>
 <main><article>
 <form id="request">
+<div class="standalone" hidden><small>SED MCCRAY STUDIO</small><h1>Corporate quote</h1><p>I’ll reply within one business day.</p></div>
 <div class="fields compact">
 <label>Type of shoot<span class="required-mark" aria-hidden="true">*</span><select name="kind" required><option value="">Select a service</option><option>Wedding</option><option>Engagement</option><option>Elopement</option><option>Portrait</option><option>Family</option><option>Maternity</option><option>Graduation</option><option>Corporate</option><option>Event</option><option>Other</option></select></label>
 <label><span id="nameLabel">Your full name</span><span class="required-mark" aria-hidden="true">*</span><input name="name" required maxlength="100" autocomplete="name"></label>
@@ -89,5 +99,20 @@ window.portalConfig={url:'https://dncsjkythrpzvnuvppyk.supabase.co',publishableK
 const service = new URLSearchParams(location.search).get('kind')
 const selector = document.querySelector('[name=kind]')
 if ([...selector.options].some(option=>option.value===service)) selector.value=service
+if (service==='Corporate') {
+ const request=selector.form,fields=request.elements
+ request.classList.add('corporate')
+ selector.closest('label').hidden=true
+ if (window.top===window.self) {
+  document.documentElement.classList.add('solo')
+  request.querySelector('.standalone').hidden=false
+  document.title='Corporate quote · Sed McCray Studio'
+ }
+ const label=key=>fields.namedItem(key).closest('label')
+ label('eventName').before(label('email'),label('phone'))
+ fields.namedItem('message').placeholder='Photo priorities, deadlines or special requests'
+ request.querySelector('summary').firstChild.textContent='Guest count & notes '
+ request.querySelector('[type=submit]').textContent='Request a quote →'
+}
 </script>
-<script src="/studio-form.js?v=7"></script></html>
+<script src="/studio-form.js?v=9"></script></html>

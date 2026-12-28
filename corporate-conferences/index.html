@@ -36,6 +36,7 @@
 .headshots-shade{background:linear-gradient(90deg,rgba(14,14,14,.62) 0%,rgba(14,14,14,.62) 35%,rgba(14,14,14,.52) 53%,rgba(14,14,14,.12) 78%,rgba(14,14,14,.08) 100%),linear-gradient(0deg,rgba(14,14,14,.50),transparent 53%)}
 }
 @media(max-width:760px){.headshots-banner{margin:0 4vw 28px;min-height:0;padding:clamp(155px,60vw,245px) 3vw 30px;align-items:flex-end}.headshots-background{left:0;bottom:auto;width:auto;height:clamp(315px,108vw,450px);mask-image:none}.headshots-background img{inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%}.headshots-shade{background:linear-gradient(180deg,rgba(14,14,14,.13) 0%,rgba(14,14,14,.58) 26%,#0e0e0e 58%)}.headshots-banner-copy{max-width:100%}.headshots-banner-copy h2{font-size:clamp(26px,7.3vw,38px)}}
+.faq #investment{display:block;padding:0;scroll-margin-top:96px;background:transparent}
 </style></head>
 <body><header><a href="../index.html"><img src="../assets/logo.svg" alt="Sed McCray Studio home"></a>
 <a href="../portfolio/">Portfolio</a><a href="#contact" data-link>Corporate quote</a></header>
@@ -94,28 +95,34 @@
 </div>
 <section class="headshots-banner" aria-labelledby="team-headshots-title"><div class="headshots-background" aria-hidden="true"><img src="../assets/headshot-station-background.jpg" alt="" width="1550" height="1635" loading="lazy" decoding="async"></div><div class="headshots-shade" aria-hidden="true"></div><div class="headshots-banner-copy"><h2 id="team-headshots-title">Team headshots and conference portrait stations</h2><p>Updating a company directory or planning an event with a portrait station? Share your location, headcount and how you’ll use the photos. If you already have a look to match, send an example. Team and event headshots are quoted separately.</p><a href="../portfolio/headshots-portraits/#investment" data-link>Explore headshot options.</a></div></section>
 <section class="faq" aria-labelledby="faq-title"><h2 id="faq-title">Common questions</h2><div>
+<details id="investment"><summary>What’s the starting price?</summary><p>Corporate photography starts at $600 for two hours of coverage. My rate is $300 per hour with a two-hour minimum.</p></details>
 <details><summary>How much is full-day coverage?</summary><p>A full day costs $2,400 for up to ten hours. For a multi-day conference, send the agenda for each day so I can put together one quote.</p></details>
 <details><summary>What’s included in the price?</summary><p>Editing, usage rights and travel within Los Angeles and Ventura counties are included. Please send the venue address and any access instructions with your inquiry.</p></details>
 <details><summary>Can you provide a certificate of insurance (COI)?</summary><p>Yes. I carry liability insurance and can provide a certificate of insurance upon request.</p></details>
 <details><summary>Can we request a second photographer?</summary><p>Yes. A second photographer can be added to your coverage, subject to availability and quoted separately.</p></details>
 <details><summary>Can we get photos the next day?</summary><p>Yes, next-day delivery is available by arrangement and quoted separately. Let me know what you need and when you need it.</p></details>
 
-<details><summary>What is your hourly rate for corporate event photography?</summary><p>My rate is $300 per hour with a two-hour minimum.</p></details>
+
 <details><summary>When will we receive our event photos?</summary><p>My standard turnaround is within seven days. If you have an earlier deadline, let me know so we can discuss options.</p></details>
 <details><summary>Do you offer on-site team headshots?</summary><p>Yes! I can bring a headshot setup to your location or conference. Team headshots are quoted separately based on the number of people and coverage needed. <a href="../portfolio/headshots-portraits/">Explore headshots.</a></p></details>
 </div></section>
+<script>
+  function showCorporatePricing() {
+    if (location.hash === '#investment') document.getElementById('investment').open = true
+  }
+  document.querySelector('.pricing-link').addEventListener('click', () => {document.getElementById('investment').open = true})
+  window.addEventListener('hashchange',showCorporatePricing)
+  showCorporatePricing()
+</script>
 <section id="contact" aria-labelledby="cevent-contact">
 <div id="contactii"></div>
-<div id="investment" class="quote-heading">
 <h2 id="cevent-contact">Corporate quote</h2>
-<p>Starting at $600</p>
-</div>
-<p>Include your venue, dates, expected attendance and any deadlines for press or social media photos. I’ll reply within one business day.</p>
+<p>I’ll reply within one business day.</p>
 <div id="form" aria-label="Corporate quote form" role="region">
-<iframe title="Photography inquiry" src="/studio-inquiry.html?v=8&amp;kind=Corporate" loading="lazy"></iframe>
+<iframe title="Corporate photography quote" src="/studio-inquiry.html?v=9&amp;kind=Corporate" loading="lazy"></iframe>
 </div>
 <div class="contact-links">
-<a class="inquiry" href="https://my.sedmccraystudio.com/inquiry" target="_blank" rel="noopener" data-link>Open form in a new tab</a>
+<a class="inquiry" href="/studio-inquiry.html?v=9&amp;kind=Corporate" target="_blank" rel="noopener" data-link>Open form in a new tab</a>
 </div>
 <a data-link href="../privacy.html">Privacy policy</a>
 </section></main>

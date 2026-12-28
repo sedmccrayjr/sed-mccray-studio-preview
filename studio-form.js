@@ -57,11 +57,11 @@ form.onsubmit=async e=>{
  if(!form.reportValidity())return
  if(slots.some((s,i)=>i&&s.a<slots[i-1].b)){err.textContent='These hours overlap. Please check the dates and times.';return}
  data.days=slots.map(({a,b,...slot})=>slot)
- submit.disabled=true;submit.textContent='Sending…'
+ const submitLabel=submit.textContent;submit.disabled=true;submit.textContent='Sending…'
  try{
   const cfg=window.portalConfig
   const res=await fetch(cfg.url+'/rest/v1/rpc/submit_studio_inquiry',{method:'POST',headers:{apikey:cfg.publishableKey,'Content-Type':'application/json'},body:JSON.stringify({ticket,data})})
   if(!res.ok)throw Error()
   form.hidden=true;find('sent').hidden=false;find('sent').focus()
- }catch{err.textContent='We couldn’t confirm your inquiry. Please try again or email sed@sedmccraystudio.com.';submit.disabled=false;submit.textContent='Send inquiry →'}
+ }catch{err.textContent='We couldn’t confirm your inquiry. Please try again or email sed@sedmccraystudio.com.';submit.disabled=false;submit.textContent=submitLabel}
 }
