@@ -1,4 +1,4 @@
-// Consent-gated website analytics. This does not receive HoneyBook form data.
+// Consent-gated website analytics. This does not receive inquiry form data.
 (() => {
   const id = 'G-HG8THGHY84';
   const key = 'sms-analytics-choice-v1';
@@ -121,7 +121,7 @@
     const link = e.target.closest?.('a[href]');
     if (!link) return;
     const channel = link.hash === '#contact' && link.origin === location.origin ? 'form'
-      : link.hostname === 'booking.sedmccraystudio.com' ? 'honeybook'
+      : link.hostname === 'my.sedmccraystudio.com' ? 'studio'
       : link.protocol === 'mailto:' ? 'email' : link.protocol === 'tel:' ? 'phone' : null;
     if (channel) tag('event', 'inquiry_click', {
       ...page, send_to: id, channel,

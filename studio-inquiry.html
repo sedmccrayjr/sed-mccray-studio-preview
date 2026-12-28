@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Inquire · Sed McCray Studio</title>
+<style>
+
+*{box-sizing:border-box}body{margin:0;background:white;color:#131519;font:15px/1.5 system-ui,sans-serif}
+main{margin-left:37vw;padding:52px clamp(22px,5vw,100px) 80px}article{max-width:720px;margin:auto}small{letter-spacing:.15em;font-size:11px;font-weight:700;color:#1958be}h1{font:clamp(42px,5vw,70px)/1 Studio,Georgia;margin:15px 0}h2{font-size:19px;letter-spacing:-.025em;margin:0 0 15px}p{color:#505765;margin:8px 0 18px}section{padding:24px 0;border-top:1px solid #dce0e6}.fields,.dates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.full{grid-column:1/-1}
+label{display:block;font-size:13px;font-weight:600;min-width:0}i{font-style:normal;color:#676e7b;font-weight:400}input,textarea,select,button{font:inherit;color:inherit;border-radius:7px;border:1px solid #cbd1db;background:white;min-width:0}input:not([type=checkbox]),select,textarea{display:block;font-size:16px;font-weight:400;padding:11px;width:100%;margin-top:6px;min-height:46px}textarea{resize:vertical}button{cursor:pointer;padding:10px 15px;font-size:14px;font-weight:600}button:hover{background:#f0f5ff}button:disabled{opacity:.65}button[type=submit]{background:#111318;color:white;width:100%;padding:15px}button[type=submit]:hover{background:#1958be}:focus-visible{outline:2px solid #2869d1;outline-offset:2px}.dates{background:#f6f7fa;border:1px solid #e6e9ef;padding:16px;border-radius:10px;margin:12px auto}.dates header{display:flex;justify-content:space-between;align-items:center}.dates header button{background:transparent;border:0;padding:2px;color:#2552a1}.dates input[type=checkbox]{accent-color:#1958be;vertical-align:middle;margin:0 6px 0 0;height:17px;width:17px}.dates output{display:block;color:#2157b6;font-weight:500;font-size:13px}#add{color:#1556bf;border-color:#b9d0f4}#note{font-size:13px}#err{color:#a02320}#sent{border-left:3px solid #1958be;padding:20px;background:#f5f8fd}
+@media(max-width:800px){aside{position:relative;height:185px;width:100%;background-position:center 45%}aside img{width:200px;left:6%;top:27px}aside span{display:none}main{margin:0;padding:27px 6vw 45px}}@media(max-width:505px){.fields{grid-template-columns:minmax(0,1fr)}.dates{padding:12px;gap:12px}.dates input{padding:7px!important}}
+[hidden]{display:none!important}
+html{overflow:hidden}main{margin:0;padding:clamp(14px,4vw,36px)}article{margin:auto}section:first-child{border:0;padding-top:0}#note{margin-bottom:0}#sent h2{margin:0 0 6px}
+</style>
+<main><article>
+<form id="request">
+<section><h2>01 &nbsp; About you</h2><div class="fields">
+<label class="full">Type of shoot<select name="kind" required><option value="">Select a service</option><option>Wedding</option><option>Engagement</option><option>Elopement</option><option>Portrait</option><option>Family</option><option>Maternity</option><option>Graduation</option><option>Corporate</option><option>Event</option><option>Other</option></select></label>
+<label class="full">Your full name<input name="name" required maxlength="100" autocomplete="name"></label>
+<label hidden>Partner’s full name <i>(optional)</i><input name="partner" maxlength="100"></label>
+<label>Email address<input name="email" type="email" required maxlength="254" autocomplete="email"></label>
+<label>Phone <i>(optional)</i><input name="phone" type="tel" maxlength="40" autocomplete="tel"></label>
+<label hidden class="full">Company or organization <i>(optional)</i><input name="company" maxlength="100" autocomplete="organization"></label>
+</div></section>
+<section><h2>02 &nbsp; Event or session details</h2>
+<div class="fields">
+<label hidden class="full">Event name <i>(optional)</i><input name="eventName" maxlength="100"></label>
+<label hidden class="full">Estimated guests <i>(optional)</i><input name="guests" type="number" min="1" max="1000000"></label>
+<label class="full">Venue name and address<input name="location" required maxlength="200" placeholder="Venue, street, city and state, or city if undecided"></label></div></section>
+<section><h2>03 &nbsp; Dates &amp; coverage</h2><p>Use the local time at your venue. Add another date for each day with its own hours.</p>
+<div id="days"></div><button type="button" id="add">＋ Add another day</button>
+</section><section><h2>04 &nbsp; A few more details</h2>
+<div class="fields"><label class="full">How did you find us?<input name="source" required list="sources" maxlength="100" placeholder="Select or type a referral"></label>
+<datalist id="sources"><option>Google</option><option>Instagram</option><option>Friend or family</option><option>Venue or planner</option><option>Returning client</option><option>Other</option></datalist>
+<label class="full">Message <i>(optional)</i><textarea name="message" maxlength="2500" rows="4" placeholder="Tell us what matters most, any special requests or how flexible your dates are."></textarea></label></div></section>
+<input hidden name="website" tabindex="-1" autocomplete="off"><div role="alert" id="err"></div>
+<button type="submit">Send inquiry &nbsp; →</button><p id="note">This requests availability. No booking or payment is made.</p></form>
+<div hidden id="sent" tabindex="-1"><h2>Thank you for reaching out.</h2>We received your inquiry. We’ll follow up by email about availability and next steps.</div>
+</article></main>
+<template id="day"><div class="dates">
+<header class="full"><b></b><button type="button">Remove</button></header>
+<label class="full">Event date<input type="date" required></label>
+<label>Start time<input type="time" required></label><label>End time<input type="time" required></label>
+<label class="full"><input type="checkbox">Ends the next day</label><output class="full"></output>
+<label class="full">Different venue for this day <i>(optional)</i><input maxlength="200"></label>
+</div></template>
+<script>
+window.portalConfig={url:'https://dncsjkythrpzvnuvppyk.supabase.co',publishableKey:'sb_publishable_jzdVNh4uImvqZhcZ0h5q6A_iUtSEBP1'}
+
+const service = new URLSearchParams(location.search).get('kind')
+const selector = document.querySelector('[name=kind]')
+if ([...selector.options].some(option=>option.value===service)) selector.value=service
+</script>
+<script src="/studio-form.js?v=1"></script></html>

@@ -1,0 +1,65 @@
+const find=id=>document.getElementById(id),form=find('request'),days=find('days'),add=find('add'),err=find('err'),ticket=crypto.randomUUID()
+function showQuestions(){
+ const fields=form.elements,kind=fields.kind.value
+ const couple=['Wedding','Engagement'].includes(kind),event=['Corporate','Event'].includes(kind)
+ fields.namedItem('name').closest('label').classList.toggle('full',!couple)
+ for(const [key,visible] of Object.entries({partner:couple,company:kind==='Corporate',eventName:event,guests:event||kind==='Wedding'||kind==='Elopement'})){
+  const field=fields.namedItem(key)
+  field.disabled=!visible
+  field.closest('label').hidden=!visible
+ }
+}
+form.elements.kind.addEventListener('change',showQuestions)
+window.addEventListener('pageshow',showQuestions)
+showQuestions()
+const iso=date=>[date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-')
+function next(date){const d=new Date(date+'T12:00:00');d.setDate(d.getDate()+1);return iso(d)}
+function schedule(){
+ const rows=[...days.children],result=[]
+ rows.forEach((row,i)=>{
+  const [date,start,end,overnight,venue]=row.querySelectorAll('input')
+  row.querySelector('b').textContent='Day '+(i+1)
+  row.querySelector('button').hidden=rows.length===1
+  venue.parentElement.hidden=i===0&&!venue.value
+  date.min=iso(new Date())
+  const a=date.value+'T'+start.value,b=(overnight.checked&&date.value?next(date.value):date.value)+'T'+end.value
+  const valid=date.value&&start.value&&end.value
+  const bad=valid&&(b<=a||(overnight.checked&&end.value>start.value))
+  end.setCustomValidity(bad?(overnight.checked?'For more than 24 hours, add another day.':'End time must follow start time, or select Ends the next day.'):'')
+  row.querySelector('output').textContent=bad?end.validationMessage:overnight.checked&&date.value?'Ends '+new Date(next(date.value)+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'}):''
+  result.push({date:date.value,start:start.value,end:end.value,overnight:overnight.checked,venue:venue.value.trim(),a,b})
+ })
+ add.disabled=rows.length>=31
+ return result.sort((x,y)=>x.a.localeCompare(y.a))
+}
+function appendDay(){
+ const prior=schedule().at(-1)
+ const row=find('day').content.firstElementChild.cloneNode(true)
+ const d=row.querySelector('input')
+ if(prior?.date)d.value=next(prior.date)
+ row.querySelector('button').onclick=()=>{row.remove();schedule()}
+ days.append(row);schedule();if(prior)d.focus()
+}
+days.oninput=schedule;add.onclick=appendDay;appendDay()
+form.oninput=()=>{err.textContent=''}
+form.onsubmit=async e=>{
+ e.preventDefault()
+ const submit=form.querySelector('[type=submit]')
+ if(submit.disabled)return
+ showQuestions()
+ const data=Object.fromEntries([...new FormData(form)].map(([k,v])=>[k,v.trim()]))
+ if(data.website)return
+ delete data.website
+ if(!data.name||!data.location||!data.source){err.textContent='Enter your name, location and how you found us.';return}
+ const slots=schedule()
+ if(!form.reportValidity())return
+ if(slots.some((s,i)=>i&&s.a<slots[i-1].b)){err.textContent='These hours overlap. Please check the dates and times.';return}
+ data.days=slots.map(({a,b,...slot})=>slot)
+ submit.disabled=true;submit.textContent='Sending…'
+ try{
+  const cfg=window.portalConfig
+  const res=await fetch(cfg.url+'/rest/v1/rpc/submit_studio_inquiry',{method:'POST',headers:{apikey:cfg.publishableKey,'Content-Type':'application/json'},body:JSON.stringify({ticket,data})})
+  if(!res.ok)throw Error()
+  form.hidden=true;find('sent').hidden=false;find('sent').focus()
+ }catch{err.textContent='We couldn’t confirm your inquiry. Please try again or email sed@sedmccraystudio.com.';submit.disabled=false;submit.textContent='Send inquiry →'}
+}
