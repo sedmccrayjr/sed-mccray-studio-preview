@@ -19,6 +19,7 @@ function schedule(){
  const rows=[...days.children],result=[]
  rows.forEach((row,i)=>{
   const [date,start,end,overnight,venue]=row.querySelectorAll('input')
+  for(const time of [start,end])time.classList.toggle('filled',!!time.value)
   row.querySelector('b').textContent='Day '+(i+1)
   row.querySelector('button').hidden=rows.length===1
   venue.parentElement.hidden=i===0&&!venue.value

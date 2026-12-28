@@ -45,6 +45,14 @@ summary{font-size:14px;font-weight:500;padding:14px 0;cursor:pointer}
 .extras[open]{padding-bottom:10px}
 #note{text-align:center}
 @media(max-width:540px){.compact,.dates{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.compact label,.dates>label:nth-child(2){grid-column:1/-1!important}}
+.time-slot{display:block;position:relative;margin-top:6px}
+.time-slot input[type=time]{margin:0}
+.time-hint{display:none;pointer-events:none;position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:16px;font-weight:400;white-space:nowrap;color:#b5b5b5}
+.time-slot input:invalid:not(:focus):not(.filled){color:transparent}
+.time-slot input:invalid:not(:focus):not(.filled)::-webkit-datetime-edit{opacity:0}
+.time-slot input:invalid:not(:focus):not(.filled)+.time-hint{display:block}
+@media(max-width:505px){.time-hint{left:8px;font-size:14px}}
+@media(forced-colors:active){.time-hint{color:GrayText}}
 </style>
 <main><article>
 <form id="request">
@@ -71,7 +79,7 @@ summary{font-size:14px;font-weight:500;padding:14px 0;cursor:pointer}
 <template id="day"><div class="dates">
 <header class="full"><b></b><button type="button">Remove</button></header>
 <label class="full">Date<span class="required-mark" aria-hidden="true">*</span><input type="date" required></label>
-<label>Start<span class="required-mark" aria-hidden="true">*</span><input type="time" required></label><label>End<span class="required-mark" aria-hidden="true">*</span><input type="time" required></label>
+<label>Start<span class="required-mark" aria-hidden="true">*</span><span class="time-slot"><input type="time" required><span class="time-hint" aria-hidden="true">Start time</span></span></label><label>End<span class="required-mark" aria-hidden="true">*</span><span class="time-slot"><input type="time" required><span class="time-hint" aria-hidden="true">End time</span></span></label>
 <label class="full"><input type="checkbox">Ends the next day</label><output class="full"></output>
 <label class="full">Different venue for this day <i>(optional)</i><input maxlength="200"></label>
 </div></template>
@@ -82,4 +90,4 @@ const service = new URLSearchParams(location.search).get('kind')
 const selector = document.querySelector('[name=kind]')
 if ([...selector.options].some(option=>option.value===service)) selector.value=service
 </script>
-<script src="/studio-form.js?v=6"></script></html>
+<script src="/studio-form.js?v=7"></script></html>
