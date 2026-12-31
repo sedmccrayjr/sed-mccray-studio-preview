@@ -32,7 +32,9 @@
     'chatgpt.com': 'chatgpt', 'www.chatgpt.com': 'chatgpt', 'perplexity.ai': 'perplexity', 'www.perplexity.ai': 'perplexity'
   };
   const sourceHosts = Object.keys(sourceMap);
+  const privacySignal = navigator.globalPrivacyControl === true || navigator.doNotTrack === '1';
   function readChoice() {
+    if (privacySignal) return 'no';
     try {
       const value = localStorage.getItem(key);
       return value === 'yes' || value === 'no' ? value : null;
@@ -135,7 +137,18 @@
   panel.setAttribute('aria-label', 'Website analytics choices');
   panel.innerHTML = '<h2 id="sms-analytics-heading">Your privacy choices</h2><p>Optional analytics help me understand which pages are useful and how visitors find the studio. Allow or decline. You can change your choice anytime. <a href="/privacy.html">Privacy policy</a>.</p><div class="sms-analytics-actions"><button type="button" data-choice="no">Decline analytics</button><button type="button" data-choice="yes">Allow analytics</button></div>';
   panel.setAttribute('aria-labelledby', 'sms-analytics-heading');
-  panel.hidden = choice !== null;
+  if (privacySignal) {
+    panel.querySelector('p').textContent = 'Analytics is off because your browser sent a privacy signal.';
+    const close = panel.querySelector('[data-choice="no"]');
+    close.textContent = 'Close';
+    close.removeAttribute('data-choice');
+    panel.querySelector('[data-choice="yes"]').remove();
+    close.addEventListener('click', () => {
+      render(false);
+      settings.focus({preventScroll:true});
+    });
+  }
+  panel.hidden = true;
   document.body.append(panel);
   const settings = document.createElement('button');
   settings.type = 'button';
@@ -162,7 +175,7 @@
   });
   panel.addEventListener('click', e => {
     const selected = e.target.closest('button[data-choice]')?.dataset.choice;
-    if (!selected) return;
+    if (privacySignal || !selected) return;
     const previouslyStarted = started;
     choice = selected;
     try { localStorage.setItem(key, choice); } catch (_) {}
@@ -180,7 +193,7 @@
     if (choice !== 'yes') stop();
     else if (!started) start();
     else if (window['ga-disable-' + id]) location.reload();
-    render(choice === null);
+    render(false);
   }
   window.addEventListener('storage', event => { if (event.key === key || event.key === null) syncChoice(); });
   window.addEventListener('pageshow', event => { if (event.persisted) syncChoice(); });
