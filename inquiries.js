@@ -1,4 +1,4 @@
-// Consent-gated website analytics. This does not receive inquiry form data.
+// Cookie-free traffic counts and opt-in Google Analytics. This does not receive inquiry form data.
 (() => {
   const id = 'G-HG8THGHY84';
   const key = 'sms-analytics-choice-v1';
@@ -41,6 +41,22 @@
     } catch (_) { return null; }
   }
   let choice = readChoice();
+  // Only measure known public pages. Respect saved refusals and browser signals.
+  let beaconStarted = false;
+  function startCloudflare() {
+    if (beaconStarted || choice === 'no' || location.origin !== origin ||
+        safePath === '/404.html' || safePath === '/thank-you.html' ||
+        /[?#]/.test(document.referrer)) return;
+    beaconStarted = true;
+    const beacon = document.createElement('script');
+    beacon.type = 'module';
+    beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    beacon.referrerPolicy = 'no-referrer';
+    beacon.setAttribute('data-cf-beacon', JSON.stringify({
+      token: '853bcaf91a4d4482830e630e27449f91', spa: false
+    }));
+    document.head.append(beacon);
+  }
   let started = false;
   let script;
   const consent = {
@@ -51,6 +67,7 @@
   function tag() { window.smsAnalyticsLayer.push(arguments); }
   function start() {
     if (choice !== 'yes' || started || !Object.hasOwn(pages, safePath)) return;
+    startCloudflare();
     started = true;
     window['ga-disable-' + id] = false;
     window.smsAnalyticsLayer = [];
@@ -135,7 +152,7 @@
   const panel = document.createElement('section');
   panel.className = 'sms-analytics-panel';
   panel.setAttribute('aria-label', 'Website analytics choices');
-  panel.innerHTML = '<h2 id="sms-analytics-heading">Your privacy choices</h2><p>Optional analytics help me understand which pages are useful and how visitors find the studio. Allow or decline. You can change your choice anytime. <a href="/privacy.html">Privacy policy</a>.</p><div class="sms-analytics-actions"><button type="button" data-choice="no">Decline analytics</button><button type="button" data-choice="yes">Allow analytics</button></div>';
+  panel.innerHTML = '<h2 id="sms-analytics-heading">Your privacy choices</h2><p>Cloudflare measures visits without cookies. Allow analytics to also enable Google Analytics cookies and contact link tracking. Decline to turn off Google Analytics and skip Cloudflare on future page loads. <a href="/privacy.html">Privacy policy</a>.</p><div class="sms-analytics-actions"><button type="button" data-choice="no">Decline analytics</button><button type="button" data-choice="yes">Allow analytics</button></div>';
   panel.setAttribute('aria-labelledby', 'sms-analytics-heading');
   if (privacySignal) {
     panel.querySelector('p').textContent = 'Analytics is off because your browser sent a privacy signal.';
@@ -190,7 +207,10 @@
   });
   function syncChoice() {
     choice = readChoice();
-    if (choice !== 'yes') stop();
+    if (choice !== 'yes') {
+      stop();
+      if (choice === null) startCloudflare();
+    }
     else if (!started) start();
     else if (window['ga-disable-' + id]) location.reload();
     render(false);
@@ -199,4 +219,5 @@
   window.addEventListener('pageshow', event => { if (event.persisted) syncChoice(); });
   if (choice === 'yes') start();
   else if (choice === 'no') stop();
+  else startCloudflare();
 })();
